@@ -94,16 +94,13 @@ footer{border-top:1px solid var(--l);padding:26px 5vw;color:var(--m);font-size:1
 :root{--lg:url(PASTE_LOGO)}
 header{transition:opacity .9s cubic-bezier(.22,1,.36,1),filter .9s cubic-bezier(.22,1,.36,1),translate .9s cubic-bezier(.22,1,.36,1)}
 html.pre header{opacity:0;filter:blur(10px);translate:0 -18px}
-#in{position:fixed;inset:0;z-index:300;background:#000;display:grid;place-items:center;cursor:pointer;transition:opacity .7s ease,visibility 0s .7s}
+#in{position:fixed;inset:0;z-index:300;background:rgba(8,8,10,.5);-webkit-backdrop-filter:blur(12px) brightness(.55);backdrop-filter:blur(12px) brightness(.55);display:grid;place-items:center;cursor:pointer;transition:opacity .7s ease,visibility 0s .7s}
 #in.out{opacity:0;visibility:hidden;pointer-events:none}
-.lo{position:relative;width:192px;height:192px;animation:lo 1.9s ease-in-out both}
-.lo i{position:absolute;inset:0;background:var(--lg) center/contain no-repeat;image-rendering:pixelated;opacity:0;animation:lg .55s ease-out both}
-.lo .a{clip-path:polygon(50% 17%,76% 29%,76% 63%,52% 90%,24% 63%,24% 29%);animation-name:lg,ls;animation-duration:.55s,.55s}
-.lo .t{clip-path:inset(0 0 50% 0);animation-delay:.5s}
-.lo .u{clip-path:inset(50% 0 0 0);animation-delay:.8s}
-@keyframes lg{from{opacity:0;filter:brightness(.18) saturate(1.5)}60%{filter:brightness(.6) saturate(1.4)}to{opacity:1;filter:brightness(1) saturate(1)}}
-@keyframes ls{from{scale:.9}to{scale:1}}
-@keyframes lo{0%,62%{filter:drop-shadow(0 0 0 #a3121f00)}80%{filter:drop-shadow(0 0 26px #d6162aaa)}100%{filter:drop-shadow(0 0 10px #a3121f66)}}
+.lo{position:relative;width:192px;height:192px;animation:lo 1.7s ease-in-out both}
+.lo .t,.lo .u{display:none}
+.lo .a{position:absolute;inset:0;background:var(--lg) center/contain no-repeat;image-rendering:auto;clip-path:none;opacity:0;animation:lg 1.1s cubic-bezier(.22,1,.36,1) .1s both}
+@keyframes lg{from{opacity:0;scale:.82;filter:blur(8px)}to{opacity:1;scale:1;filter:blur(0)}}
+@keyframes lo{0%,50%{filter:drop-shadow(0 0 0 #a3121f00)}80%{filter:drop-shadow(0 0 26px #d6162aaa)}100%{filter:drop-shadow(0 0 10px #a3121f66)}}
 
 /* ===== ФЕРМЫ ===== */
 .gf{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
