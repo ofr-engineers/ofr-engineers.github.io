@@ -182,6 +182,44 @@ for(let i=0;i<4;i++)R.push('CCCCCCCCCCCCCCCC');for(let i=0;i<8;i++)R.push('SSSSC
 for(let i=0;i<8;i++)R.push('    PPPPPPPP    ');for(let i=0;i<4;i++)R.push('    GGGGGGGG    ');
 R.forEach((s,y)=>[...s].forEach((k,i)=>{if(P[k]){x.fillStyle=P[k];x.fillRect(i,y,1,1)}}));const h=document.createElement('canvas');h.width=h.height=8;h.getContext('2d').drawImage(c,4,0,8,8,0,0,8,8);return[c.toDataURL(),h.toDataURL()]})(),SH=ST[1];
 rt();
+const FK={ok:['Работает','ok'],wip:['Строится','wip'],rb:['Перестройка','wip'],tmp:['Временная','tmp'],bad:['Не работает','bad'],tb:['Временно не работает','bad'],imp:['Требует улучшения','warn']},
+FM=[
+['Фермы вне базы','',[
+['Ферма золота','на 2 аккаунта','528 128 -1168','↑','rb'],
+['Ферма сот','','614 128 -975','↑','ok'],
+['Ферма мёда','','641 128 -979','↑','ok'],
+['Ферма пороха','','665 128 -905','↑','ok'],
+['Ферма визер-роз','','618 128 -902','↑','ok'],
+['Ферма хоглинов / еды','','645 128 -665','↑','ok'],
+['Бартерная с пиглинами','','619 128 -655','↑','ok'],
+['Ферма всполохов','','555 62 -550','↓','tmp'],
+['Ферма визер-скелетов','','586 53 -606','↓','wip'],
+['Ферма обсидиана','','601 128 -944','↑','ok']]],
+['Фермы на магистрали','',[
+['Ферма бутылочек рейдов','','933 128 -801','','ok wip'],
+['Ферма рейдов','','912 128 -821','','ok'],
+['Ферма золота','на 1 аккаунт','891 128 -821','','ok'],
+['Трейд-холл','','952 128 -811','','wip']]],
+['Фермы на базе инженеров','',[
+['Ферма слизи','','5039 130 -7528','','tb'],
+['Ферма железа','','5013 128 -7591','','ok'],
+['Ферма дерева','','4962 136 -7545','','ok imp'],
+['Ферма смолы','','4963 143 -7468','','ok'],
+['Ферма булыжника','','5008 142 -7528','','ok'],
+['Авто-печь','','5011 128 -7528','','ok'],
+['Ферма костной муки №1','','5040 129 -7546','','bad'],
+['Ферма костной муки №2','','4999 91 -7568','','ok'],
+['Ферма бамбука','','5013 94 -7540','','ok imp'],
+['Ферма тростника','','4982 94 -7540','','ok imp'],
+['Ферма тыкв','','4981 94 -7545','','ok']]]],
+fr=()=>{$('fl').innerHTML='<div class=nb><b>Обозначения:</b> <span class="ar u">↑</span> ферма над адским бедроком <span class="ar d">↓</span> ферма под бедроком. Нажми на координаты, чтобы скопировать.</div>'+
+FM.map(([t,d,L])=>`<h3 class=fgp>${t}${d?`<small>${d}</small>`:''}</h3><div class="g gf">`+L.map(([n,sub,c,a,st])=>{const[x,y,z]=c.split(' ');
+return`<div class="c fc"><h3>${n}${a?`<span class="ar ${a=='↑'?'u':'d'}" title="${a=='↑'?'Над адским бедроком':'Под бедроком'}">${a}</span>`:''}</h3>${sub?`<p>${sub}</p>`:''}<button class=co data-c="${c}" title="Скопировать координаты"><span><b>X</b>${x}</span><span><b>Y</b>${y}</span><span><b>Z</b>${z}</span><i>⧉</i></button><div class=tgs>${st.split(' ').map(k=>`<span class="tag ${FK[k][1]}">${FK[k][0]}</span>`).join('')}</div></div>`}).join('')+'</div>').join('')};
+fr();
+let tt;const toast=m=>{let e=$('ts');if(!e){e=document.createElement('div');e.id='ts';document.body.appendChild(e)}e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1600)};
+$('fl').onclick=e=>{const b=e.target.closest('.co');if(!b)return;const v=b.dataset.c,i=b.lastChild,
+done=()=>{b.classList.add('cp');i.textContent='✓';toast('Скопировано: '+v);setTimeout(()=>{b.classList.remove('cp');i.textContent='⧉'},1400)};
+(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(done,()=>{const t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(_){}t.remove()})};
 const SV=(()=>{
 const cv=$('sv'),hn=$('sh');let gl,pg,tx,parts,L={},raf=0,yaw=.55,pit=.1,dr=0,lx=0,ly=0,tm=0,bad=0,up=0;
 const I=()=>new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]),
