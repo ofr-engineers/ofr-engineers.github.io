@@ -113,21 +113,27 @@ html.pre header{opacity:0;filter:blur(10px);translate:0 -18px}
 .fh small{color:var(--m);font-size:12px;font-weight:400}
 .fh:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--l),transparent)}
 .fz{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.f{display:flex;flex-direction:column;gap:8px;padding:12px 14px;background:var(--p);border:1px solid var(--l);border-radius:12px}
-.f:hover{border-color:var(--r);background:#1a1517;box-shadow:0 0 0 1px #a3121f}
-.f>div{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.f h3{margin:0;font-size:14px;font-weight:600;line-height:1.35}
+.f{position:relative;display:flex;flex-direction:column;gap:7px;padding:12px 14px 12px 18px;background:linear-gradient(135deg,#1a1719,#141214);border:1px solid var(--l);border-radius:14px;overflow:hidden;--sc:#b8892a}
+.f.ok{--sc:#3fbf7a}.f.er{--sc:#e0394a}
+.f:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sc);box-shadow:0 0 0 1px var(--sc)}
+.f:hover{border-color:var(--sc);background:linear-gradient(135deg,#1e1a1d,#171416);box-shadow:0 0 0 1px var(--sc)}
+.f h3{margin:0;font-size:14px;font-weight:600;line-height:1.3}
 .f h3 i{font-style:normal;color:var(--R);margin-left:5px}
-.f .tag{white-space:nowrap;font-size:11px;padding:1px 9px;flex:none}
+.st{display:flex;align-items:center;gap:7px;font-size:12px;line-height:1.3;color:var(--sc)}
+.st:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--sc)}
 .tag.ok{border-color:#2f8f5b;color:#52d18a;background:#2f8f5b1a}
 .tag.wr{border-color:#b8892a;color:#f0b84a;background:#b8892a1a}
 .tag.er{border-color:var(--r);color:#ff6b77;background:#a3121f1f}
-.cp{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;width:100%;padding:6px 10px;background:var(--b);color:var(--t);border:1px solid var(--l);border-radius:9px;font:12px Comfortaa,sans-serif;cursor:pointer;text-align:left;transition:.2s}
-.cp:hover{border-color:var(--r);background:#a3121f1f}
-.cp span{color:var(--m)}.cp span b{color:var(--t);font-weight:600;margin-left:3px}
-.cp svg{margin-left:auto;width:13px;height:13px;fill:var(--m);flex:none}
-.cp:hover svg{fill:var(--R)}
-#ts{position:fixed;left:50%;bottom:28px;z-index:400;transform:translate(-50%,20px);padding:9px 20px;background:var(--p);border:1px solid var(--r);border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.3s}
+.cp{display:flex;flex-wrap:nowrap;gap:4px 12px;align-items:center;width:100%;margin-top:auto;padding:7px 11px;background:#0d0c0e;color:var(--t);border:1px solid var(--l);border-radius:9px;font:12px Comfortaa,sans-serif;cursor:pointer;text-align:left;transition:background .25s,border-color .25s,color .25s}
+.cp:hover{border-color:var(--sc);background:#17141a}
+.cp span{color:var(--m);white-space:nowrap}.cp span b{color:var(--t);font-weight:600;margin-left:3px}
+.cp svg{margin-left:auto;width:14px;height:14px;fill:var(--m);flex:none;transition:fill .25s}
+.cp:hover svg{fill:var(--t)}
+.cp em{font-style:normal;font-weight:600}
+.cp.cd{background:#143d28;border-color:#3fbf7a;color:#7be3a8;animation:cdp .5s ease-out}
+.cp.cd svg{fill:#7be3a8}
+@keyframes cdp{0%{box-shadow:0 0 0 0 #3fbf7a99}100%{box-shadow:0 0 0 7px #3fbf7a00}}
+#ts{position:fixed;left:50%;bottom:28px;z-index:400;transform:translate(-50%,20px);padding:9px 20px;background:#143d28;color:#bff2d5;border:1px solid #3fbf7a;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.3s}
 #ts.on{opacity:1;transform:translate(-50%,0)}
 /* --- иконки в подвале --- */
 .so{display:flex;justify-content:center;gap:10px;margin-bottom:12px}
@@ -155,9 +161,9 @@ nav a:hover .k{transform:rotate(-12deg) scale(1.15)}
 .c,.f,.cp,.tag,.nb{will-change:transform}
 .c:hover{transform:perspective(800px) translateY(-9px) scale(1.04) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .c{transition:transform .35s cubic-bezier(.34,1.56,.64,1),border-color .3s,background .3s,box-shadow .35s}
-.f{transition:transform .35s cubic-bezier(.34,1.56,.64,1),border-color .3s,background .3s,box-shadow .35s}
+.f{transition:transform .35s cubic-bezier(.34,1.56,.64,1),border-color .3s,background .3s,box-shadow .3s}
 .f:hover{transform:translateY(-4px) scale(1.02)}
-.cp:hover{transform:scale(1.02)}.cp:active{transform:scale(.97)}
+.cp:active{transform:scale(.97)}
 .tag{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .3s}.tag:hover{transform:scale(1.08)}
 .nb{transition:transform .35s cubic-bezier(.34,1.56,.64,1),border-color .3s}.nb:hover{transform:translateX(5px);border-color:var(--r)}
 .b:active{transform:scale(.96)}
@@ -265,12 +271,14 @@ const FM=[['Фермы вне базы','',[
 ['Ферма тыкв',4981,94,-7545,'','Работает']]]],
 CPI='<svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>',
 sc=t=>/не работает/i.test(t)?'er':/^работает$/i.test(t)?'ok':'wr',
-rf=()=>$('fl').innerHTML='<div class=lgd><span><b>↑</b>ферма над адским бедроком</span><span><b>↓</b>ферма под бедроком</span></div>'+FM.map(([g,n,a])=>`<h3 class=fh>${g}<small>${n?n+' · ':''}${a.length}</small></h3><div class=fz>${a.map(f=>`<div class=f><div><h3>${f[0]}${f[4]?`<i>${f[4]}</i>`:''}</h3><span class="tag ${sc(f[5])}">${f[5]}</span></div><button class=cp data-c="${f[1]} ${f[2]} ${f[3]}" title="Скопировать координаты"><span>X<b>${f[1]}</b></span><span>Y<b>${f[2]}</b></span><span>Z<b>${f[3]}</b></span>${CPI}</button></div>`).join('')}</div>`).join(''),
+rf=()=>$('fl').innerHTML='<div class=lgd><span><b>↑</b>ферма над адским бедроком</span><span><b>↓</b>ферма под бедроком</span></div>'+FM.map(([g,n,a])=>`<h3 class=fh>${g}<small>${n?n+' · ':''}${a.length}</small></h3><div class=fz>${a.map(f=>`<div class="f ${sc(f[5])}"><h3>${f[0]}${f[4]?`<i>${f[4]}</i>`:''}</h3><span class=st>${f[5]}</span><button class=cp data-c="${f[1]} ${f[2]} ${f[3]}" title="Скопировать координаты"><span>X<b>${f[1]}</b></span><span>Y<b>${f[2]}</b></span><span>Z<b>${f[3]}</b></span>${CPI}</button></div>`).join('')}</div>`).join(''),
 ts=$('ts');let tt=0;
 const toast=m=>{ts.textContent=m;ts.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>ts.classList.remove('on'),1600)},
 cpy=t=>{const ok=()=>toast('Скопировано: '+t),old=()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('Не удалось скопировать')}a.remove()};
 if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,old);else old()};
-rf();$('fl').onclick=e=>{const b=e.target.closest('.cp');if(b)cpy(b.dataset.c)};
+rf();const CK='<svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';
+$('fl').onclick=e=>{const b=e.target.closest('.cp');if(!b)return;cpy(b.dataset.c);const o=b.innerHTML;clearTimeout(b._t);if(!b.classList.contains('cd')){b._o=o}
+b.classList.remove('cd');void b.offsetWidth;b.classList.add('cd');b.innerHTML='<em>Скопировано</em>'+CK;b._t=setTimeout(()=>{b.classList.remove('cd');b.innerHTML=b._o},1300)};
 q('nav a[data-p]').forEach(a=>a.onclick=()=>go(a.dataset.p));
 q('[data-go]').forEach(a=>a.onclick=()=>go(a.dataset.go));
 $('dc').onclick=$('login').onclick=lg;
