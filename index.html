@@ -476,42 +476,14 @@ lg=()=>{if(s.u){s={};sv();try{sessionStorage.clear()}catch(e){}go('home')}else a
 au=()=>{if(CID[0]=='Y')return alert('Укажи Client ID Discord-приложения в коде (CID)');
 location='https://discord.com/oauth2/authorize?client_id='+CID+'&redirect_uri='+encodeURIComponent(location.origin+location.pathname)+'&response_type=token&scope=identify%20guilds.members.read'};
 let D={};const IC={},rt=()=>$('tm').innerHTML=M.map((m,i)=>{const d=D[m[2].toLowerCase()]||{},rk=d.r,sk=!d.a&&(IC[m[1]]||m[4]),src=d.a||IC[m[1]]||m[4]||SH;return `<div class=c data-i=${i}><img class="fa${sk||!d.a&&!m[4]?' px':''}" src="${src}" alt="" draggable=false><h3>${m[0]}${m[1]?' | '+m[1]:''}</h3><p>${m[2]}</p><span class=tag>${R[m[3]]}</span>${rk?` <span class=tag>${rk[1]}</span>`:''}</div>`}).join('');
-const FM=[['Фермы вне базы','',[
-['Ферма золота (на 2 аккаунта)',528,128,-1168,'↑','Перестройка'],
-['Ферма сот',614,128,-975,'↑','Работает'],
-['Ферма мёда',641,128,-979,'↑','Работает'],
-['Ферма пороха',665,128,-905,'↑','Работает'],
-['Ферма визер-роз',618,128,-902,'↑','Работает'],
-['Ферма хоглинов / еды',645,128,-665,'↑','Работает'],
-['Бартерная с пиглинами',619,128,-655,'↑','Работает'],
-['Ферма всполохов',555,62,-550,'↓','Временная'],
-['Ферма визер-скелетов',586,53,-606,'↓','Строится'],
-['Ферма обсидиана',601,128,-944,'↑','Работает']]],
-['Фермы на магистрали','',[
-['Ферма бутылочек рейдов',933,128,-801,'','Работает / Строится'],
-['Ферма рейдов',912,128,-821,'','Работает'],
-['Ферма золота (на 1 аккаунт)',891,128,-821,'','Работает'],
-['Трейд-холл',952,128,-811,'','Строится']]],
-['Фермы на базе инженеров','',[
-['Ферма слизи',5039,130,-7528,'','Временно не работает'],
-['Ферма железа',5013,128,-7591,'','Работает'],
-['Ферма дерева',4962,136,-7545,'','Работает / требует улучшения'],
-['Ферма смолы',4963,143,-7468,'','Работает'],
-['Ферма булыжника',5008,142,-7528,'','Работает'],
-['Авто-печь',5011,128,-7528,'','Работает'],
-['Ферма костной муки №1',5040,129,-7546,'','Не работает'],
-['Ферма костной муки №2',4999,91,-7568,'','Работает'],
-['Ферма бамбука',5013,94,-7540,'','Работает / требует улучшения'],
-['Ферма тростника',4982,94,-7540,'','Работает / требует улучшения'],
-['Ферма тыкв',4981,94,-7545,'','Работает']]]],
-CPI='<svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>',
+const CPI='<svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>',
 sc=t=>/не работает/i.test(t)?'er':/^работает$/i.test(t)?'ok':'wr',
-rf=()=>$('fl').innerHTML='<div class=lgd><span><b>↑</b>ферма над адским бедроком</span><span><b>↓</b>ферма под бедроком</span></div>'+FM.map(([g,n,a])=>`<h3 class=fh>${g}<small>${n?n+' · ':''}${a.length}</small></h3><div class=fz>${a.map(f=>`<div class="f ${sc(f[5])}"><h3>${f[0]}${f[4]?`<i>${f[4]}</i>`:''}</h3><span class=fs>${f[5]}</span><button class=cp data-c="${f[1]} ${f[2]} ${f[3]}" title="Скопировать координаты"><span>X<b>${f[1]}</b></span><span>Y<b>${f[2]}</b></span><span>Z<b>${f[3]}</b></span>${CPI}</button></div>`).join('')}</div>`).join(''),
+rf=FM=>$('fl').innerHTML='<div class=lgd><span><b>↑</b>ферма над адским бедроком</span><span><b>↓</b>ферма под бедроком</span></div>'+FM.map(([g,n,a])=>`<h3 class=fh>${g}<small>${n?n+' · ':''}${a.length}</small></h3><div class=fz>${a.map(f=>`<div class="f ${sc(f[5])}"><h3>${f[0]}${f[4]?`<i>${f[4]}</i>`:''}</h3><span class=fs>${f[5]}</span><button class=cp data-c="${f[1]} ${f[2]} ${f[3]}" title="Скопировать координаты"><span>X<b>${f[1]}</b></span><span>Y<b>${f[2]}</b></span><span>Z<b>${f[3]}</b></span>${CPI}</button></div>`).join('')}</div>`).join(''),
 ts=$('ts');let tt=0;
 const toast=m=>{ts.textContent=m;ts.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>ts.classList.remove('on'),1600)},
 cpy=t=>{const ok=()=>toast('Скопировано: '+t),old=()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('Не удалось скопировать')}a.remove()};
 if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,old);else old()};
-rf();const CK='<svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';
+const CK='<svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';
 $('fl').onclick=e=>{const b=e.target.closest('.cp');if(!b)return;cpy(b.dataset.c);const o=b.innerHTML;clearTimeout(b._t);if(!b.classList.contains('cd')){b._o=o}
 b.classList.remove('cd');void b.offsetWidth;b.classList.add('cd');b.innerHTML='<em>Скопировано</em>'+CK;b._t=setTimeout(()=>{b.classList.remove('cd');b.innerHTML=b._o},1300)};
 {const fg=q('.fg')[0];if(fg){const md=document.createElement('div'),N=7,orb=document.createElement('div');md.className='md';
@@ -569,12 +541,13 @@ try{const r=await fetch(API+'/apply',{method:'POST',headers:{'Content-Type':'app
 if(!r.ok)throw d.error;s.step=3;sv();gs()}catch(e){alert(typeof e=='string'?e:'Не удалось отправить заявку')}
 b.disabled=0;b.textContent='Отправить заявку'};
 $('ok').onclick=au;
+async function ld(){try{const r=await fetch(API+'/farms',{headers:{Authorization:'Bearer '+sessionStorage.tk}});if(!r.ok)throw 0;rf(await r.json());s.a=1}catch(e){s.a=0;$('fl').innerHTML=''}sv();gs()}
 const t=new URLSearchParams(location.hash.slice(1)).get('access_token');
 if(t){history.replaceState(0,'',location.pathname);try{sessionStorage.tk=t}catch(e){}
 const H={headers:{Authorization:'Bearer '+t}},A='https://discord.com/api/users/@me';
 fetch(A,H).then(r=>r.json()).then(u=>{if(!u.username)throw 0;s.u=u.username;s.step=s.step==3?3:2;
-return fetch(A+'/guilds/'+GID+'/member',H).then(r=>r.ok?r.json():{roles:[]})}).then(m=>{s.a=RL.some(r=>(m.roles||[]).includes(r))?1:0;sv();go(s.a?'farms':'gate')}).catch(()=>alert('Не удалось войти через Discord'))}
-gs();
+return fetch(A+'/guilds/'+GID+'/member',H).then(r=>r.ok?r.json():{roles:[]})}).then(m=>{s.a=RL.some(r=>(m.roles||[]).includes(r))?1:0;sv();s.a?ld().then(()=>go('farms')):go('gate')}).catch(()=>alert('Не удалось войти через Discord'))}
+gs();if(s.a)ld();
 const sp=()=>{let c='home';q('nav a[data-p]').forEach(a=>{if($(a.dataset.p).getBoundingClientRect().top<=innerHeight*.35)c=a.dataset.p});
 if(innerHeight+scrollY>=document.body.scrollHeight-4)c='rules';
 q('nav a[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p==c))};
