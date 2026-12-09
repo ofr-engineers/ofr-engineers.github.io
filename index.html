@@ -474,7 +474,7 @@ gs=()=>{const n=s.u?s.step||2:1;$('fl').hidden=!s.a;$('gt').hidden=!!s.a;[1,2,3]
 go=p=>{if(p=='gate')p='farms';gs();{const e=$(p),y=e.getBoundingClientRect().top+scrollY-(document.querySelector('header').offsetHeight+10);smoothTo(Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,y)))}},
 lg=()=>{if(s.u){s={};sv();try{sessionStorage.clear()}catch(e){}go('home')}else au()},
 au=()=>{if(CID[0]=='Y')return alert('Укажи Client ID Discord-приложения в коде (CID)');
-location='https://discord.com/oauth2/authorize?client_id='+CID+'&redirect_uri='+encodeURIComponent(location.origin+location.pathname)+'&response_type=token&scope=identify%20guilds.members.read'};
+location='https://discord.com/oauth2/authorize?client_id='+CID+'&redirect_uri='+encodeURIComponent(location.origin+location.pathname)+'&response_type=code&scope=identify%20guilds.members.read'};
 let D={};const IC={},rt=()=>$('tm').innerHTML=M.map((m,i)=>{const d=D[m[2].toLowerCase()]||{},rk=d.r,sk=!d.a&&(IC[m[1]]||m[4]),src=d.a||IC[m[1]]||m[4]||SH;return `<div class=c data-i=${i}><img class="fa${sk||!d.a&&!m[4]?' px':''}" src="${src}" alt="" draggable=false><h3>${m[0]}${m[1]?' | '+m[1]:''}</h3><p>${m[2]}</p><span class=tag>${R[m[3]]}</span>${rk?` <span class=tag>${rk[1]}</span>`:''}</div>`}).join('');
 const CPI='<svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>',
 sc=t=>/не работает/i.test(t)?'er':/^работает$/i.test(t)?'ok':'wr',
@@ -542,11 +542,13 @@ if(!r.ok)throw d.error;s.step=3;sv();gs()}catch(e){alert(typeof e=='string'?e:'�
 b.disabled=0;b.textContent='Отправить заявку'};
 $('ok').onclick=au;
 async function ld(){try{const r=await fetch(API+'/farms',{headers:{Authorization:'Bearer '+sessionStorage.tk}});if(!r.ok)throw 0;rf(await r.json());s.a=1}catch(e){s.a=0;$('fl').innerHTML=''}sv();gs()}
-const t=new URLSearchParams(location.hash.slice(1)).get('access_token');
-if(t){history.replaceState(0,'',location.pathname);try{sessionStorage.tk=t}catch(e){}
+function login(t){try{sessionStorage.tk=t}catch(e){}
 const H={headers:{Authorization:'Bearer '+t}},A='https://discord.com/api/users/@me';
 fetch(A,H).then(r=>r.json()).then(u=>{if(!u.username)throw 0;s.u=u.username;s.step=s.step==3?3:2;
 return fetch(A+'/guilds/'+GID+'/member',H).then(r=>r.ok?r.json():{roles:[]})}).then(m=>{s.a=RL.some(r=>(m.roles||[]).includes(r))?1:0;sv();s.a?ld().then(()=>go('farms')):go('gate')}).catch(()=>alert('Не удалось войти через Discord'))}
+const code=new URLSearchParams(location.search).get('code');
+if(code){history.replaceState(0,'',location.pathname);
+fetch(API+'/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})}).then(r=>r.ok?r.json():Promise.reject()).then(d=>login(d.token)).catch(()=>alert('Не удалось войти через Discord'))}
 gs();if(s.a)ld();
 const sp=()=>{let c='home';q('nav a[data-p]').forEach(a=>{if($(a.dataset.p).getBoundingClientRect().top<=innerHeight*.35)c=a.dataset.p});
 if(innerHeight+scrollY>=document.body.scrollHeight-4)c='rules';
