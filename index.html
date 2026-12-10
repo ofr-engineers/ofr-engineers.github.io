@@ -441,7 +441,7 @@ html,body{overflow-x:hidden}
 <h2>Три шага до вступления</h2><p class=s>Простой путь в корпус.</p><div class=g>
 <div class=c><b class=n>01</b><h3>Оставь заявку</h3><p>Войди через Discord и заполни анкету.</p></div>
 <div class=c><b class=n>02</b><h3>Пройди отбор</h3><p>Мы рассмотрим заявку и пригласим на беседу.</p></div>
-<div class=c><b class=n>03</b><h3>Стань инженером</h3><p>Получи роль и доступ к разделу «Фермы».</p></div></div>
+<div class=c><b class=n>03</b><h3>Стань инженером</h3><p>Получи доступ к разделу «Фермы».</p></div></div>
 <div class=fg></div></section>
 <section class=p id=info><h2 class=ttl>Информация об отделе</h2><p class=ld>Инженеры обеспечивают клан ресурсами, занимаются автоматизацией и инфраструктурой.</p><p class=ld style=margin-bottom:8px><b>Какими видами работ они занимаются:</b></p><div class=w>
 <div class=c><b class=n>01</b><h3>Стройка ферм и механизмов</h3></div>
@@ -451,11 +451,11 @@ html,body{overflow-x:hidden}
 <div class=g style=grid-template-columns:repeat(auto-fit,minmax(300px,1fr))><div class="c st"><div class=bg>3</div><div><h3>Отчёта</h3><p>У инженеров будет 3 отчёта.</p></div></div>
 <div class=c><b class=n>ЗАСЛУГИ</b><h3>Каждую неделю</h3><p>Заслуги отсылаются выше. По решению Магистра выдаётся награда или наказание.</p></div></div></section>
 <section class=p id=farms><h2 class=ttl>Фермы</h2><p class=s>Нажми на координаты, чтобы скопировать их.</p><div id=fl></div>
-<div class="gt c" id=gt><svg viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 0-5 5v3H5v14h14V9h-2V6a5 5 0 0 0-5-5zm-3 8V6a3 3 0 0 1 6 0v3z"/></svg><h2 style="margin:10px 0">Доступ закрыт</h2><p class=s>Раздел «Фермы» только для участников сервера с ролью «Инженер». Войди через Discord, а если роли нет, оставь заявку.</p>
+<div class="gt c" id=gt><svg viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 0-5 5v3H5v14h14V9h-2V6a5 5 0 0 0-5-5zm-3 8V6a3 3 0 0 1 6 0v3z"/></svg><h2 style="margin:10px 0">Доступ закрыт</h2><p class=s>Раздел «Фермы» только для одобренных инженеров. Войди через Discord, а если доступа нет, оставь заявку.</p>
 <div id=g1><button class=b id=dc>Войти через Discord</button></div>
 <div id=g2 hidden><p id=hi style=color:var(--R)></p><input id=fg placeholder="Ник в Minecraft"><textarea id=fm placeholder="Хотел бы получить доступ к фермам.">Хотел бы получить доступ к фермам.</textarea><button class=b id=send>Отправить заявку</button></div>
-<div id=g3 hidden><h3>Заявка отправлена</h3><p class=s>Статус: на рассмотрении. Когда её одобрят, тебе придёт сообщение в Discord. После этого нажми кнопку ниже.</p><button class=b id=ok>Проверить роль снова</button></div>
-<p class=nt>Доступ открывается по роли «Инженер» на Discord-сервере.</p></div></section>
+<div id=g3 hidden><h3>Заявка отправлена</h3><p class=s>Статус: на рассмотрении. Когда её одобрят, тебе придёт сообщение в Discord. После этого нажми кнопку ниже.</p><button class=b id=ok>Проверить доступ снова</button></div>
+<p class=nt>Доступ открывается после одобрения заявки.</p></div></section>
 <section class=p id=team><h2 class=ttl>Состав</h2><p class=s>Люди, которые держат корпус.</p><div class=g id=tm></div></section>
 <section class=p id=rules><h2 class=ttl>Регламент Инженерного Отдела</h2>
 <div class=nb><b>Важно:</b> В нашем отделе действуют все общие правила, прописанные в Discord-канале «OFR». Ниже приведены дополнительные инструкции, обязательные для исполнения всеми инженерами.</div>
@@ -470,7 +470,7 @@ SK={'Mr_Axselot':'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACq
 M=[['Ваймик','MrV1me','mr.v1me',0],['Дитер','diteryx','diteryxlayer',1],['Ларантик','Larant_s','prepityyevreysssr',1],['Пахан','PanPahan','pan_pahan',1],['Глеб','glebaZZter','glzzter',2],['Ибрахим','Andrey541264','ibrahim2046',2],['Курсед','lyournightmare','cursedfol',2],['Кучики','FOKALLAL','foka_hf',2],['Медный','Mednui','begula_ceo',2],['Немой','Nemoi22','pasha077402',2],['Рыцарь','FrostFury','dmitriev_victor',2],['Три','Mr_Axselot','axselot__79805',2],['ФлеймБоби','Flameboby','fambb04',2],['Тапок','Tapok679','tapos5782',2]];
 let s={};try{s=JSON.parse(localStorage.ofr||'{}')}catch(e){}
 const sv=()=>{try{localStorage.ofr=JSON.stringify(s)}catch(e){}},
-gs=()=>{const n=s.u?s.step||2:1;$('fl').hidden=!s.a;$('gt').hidden=!!s.a;[1,2,3].map(i=>$('g'+i).hidden=n!=i);$('hi').textContent=s.u?'Вошёл как '+s.u+(s.a?'':' · нет роли «Инженер»'):'';$('login').textContent=s.u?'Выйти ('+s.u+')':'Войти';q('.k').forEach(l=>l.style.display=s.a?'none':'')},
+gs=()=>{const n=s.u?s.step||2:1;$('fl').hidden=!s.a;$('gt').hidden=!!s.a;[1,2,3].map(i=>$('g'+i).hidden=n!=i);$('hi').textContent=s.u?'Вошёл как '+s.u+(s.a?'':' · нет доступа'):'';$('login').textContent=s.u?'Выйти ('+s.u+')':'Войти';q('.k').forEach(l=>l.style.display=s.a?'none':'')},
 go=p=>{if(p=='gate')p='farms';gs();{const e=$(p),y=e.getBoundingClientRect().top+scrollY-(document.querySelector('header').offsetHeight+10);smoothTo(Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,y)))}},
 lg=()=>{if(s.u){s={};sv();try{sessionStorage.clear()}catch(e){}go('home')}else au()},
 au=()=>{if(CID[0]=='Y')return alert('Укажи Client ID Discord-приложения в коде (CID)');
@@ -543,9 +543,7 @@ b.disabled=0;b.textContent='Отправить заявку'};
 $('ok').onclick=au;
 async function ld(){try{const r=await fetch(API+'/farms',{headers:{Authorization:'Bearer '+sessionStorage.tk}});if(!r.ok)throw 0;rf(await r.json());s.a=1}catch(e){s.a=0;$('fl').innerHTML=''}sv();gs()}
 function login(t){try{sessionStorage.tk=t}catch(e){}
-const H={headers:{Authorization:'Bearer '+t}},A='https://discord.com/api/users/@me';
-fetch(A,H).then(r=>r.json()).then(u=>{if(!u.username)throw 0;s.u=u.username;s.step=s.step==3?3:2;
-return fetch(A+'/guilds/'+GID+'/member',H).then(r=>r.ok?r.json():{roles:[]})}).then(m=>{s.a=RL.some(r=>(m.roles||[]).includes(r))?1:0;sv();s.a?ld().then(()=>go('farms')):go('gate')}).catch(()=>alert('Не удалось войти через Discord'))}
+fetch('https://discord.com/api/users/@me',{headers:{Authorization:'Bearer '+t}}).then(r=>r.json()).then(u=>{if(!u.username)throw 0;s.u=u.username;s.step=s.step==3?3:2;sv();return ld()}).then(()=>{s.a?go('farms'):go('gate')}).catch(()=>alert('Не удалось войти через Discord'))}
 const code=new URLSearchParams(location.search).get('code');
 if(code){history.replaceState(0,'',location.pathname);
 fetch(API+'/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})}).then(r=>r.ok?r.json():Promise.reject()).then(d=>login(d.token)).catch(()=>alert('Не удалось войти через Discord'))}
