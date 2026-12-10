@@ -686,7 +686,7 @@ $('pb').hidden=true;$('pr').textContent=rk?rk[1]:d.id?'пока нет':'—';
 md.hidden=false;document.body.style.overflow='hidden';SV.show(sk,m[1])};
 if(API[8]!='Y')fetch(API+'/roster').then(r=>r.json()).then(d=>{D={};for(const k in d.m||{})D[k.toLowerCase()]=d.m[k];const ks=Object.keys(D);if(!ks.length)return;
 const keep=M.filter(m=>D[m[2].toLowerCase()]);if(keep.length){M.length=0;M.push(...keep)}
-M.forEach(m=>{const p=D[m[2].toLowerCase()].p;if(p!=null)m[3]=p});
+M.forEach(m=>{const d=D[m[2].toLowerCase()];if(d)m[3]=d.p==null?2:d.p});
 const ex=new Set(M.map(m=>m[2].toLowerCase()));ks.forEach(k=>{if(!ex.has(k))M.push([D[k].n||k,'',k,D[k].p==null?2:D[k].p])});
 rt();li()}).catch(()=>{});
 $('x').onclick=cl;md.onclick=e=>{if(e.target==md&&!SV.recent())cl()};addEventListener('keydown',e=>{if(e.key=='Escape')cl()});
