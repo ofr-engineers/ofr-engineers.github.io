@@ -506,7 +506,7 @@ FX.fr=md.querySelector('.ly.fr');fg.appendChild(md);fg.classList.add('d3');{cons
 let px=innerWidth/2,py=innerHeight/2,hv=0,pr=0,vis=1,sp0=0,spT=-1e9;const cur={rx:0,ry:0,y:0,s:1,v:0},ez=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
 fg.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse'){hv=1;fg.classList.add('hv')}});fg.addEventListener('pointerleave',()=>{hv=0;pr=0;fg.classList.remove('hv')});fg.addEventListener('pointercancel',()=>{pr=0});
 fg.addEventListener('pointerdown',()=>{pr=1;LOK=Date.now()>=LCD;if(LOK){LCD=Date.now()+2000;if(FX.cb&&fg.animate){FX.cb.animate([{opacity:1},{opacity:1,offset:.92},{opacity:0}],{duration:2000});FX.cf.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:2000,easing:'linear'})}}});addEventListener('pointerup',()=>pr=0);addEventListener('pointercancel',()=>pr=0);
-fg.addEventListener('click',()=>{if(!LOK)return;LOK=0;cur.v-=.05;if(!fg.animate)return;const R=Math.random,T=f=>{try{f()}catch(e){}},o={duration:1000},K=a=>a.map(k=>({...k,easing:'steps(1)'})),
+fg.addEventListener('click',()=>{if(!LOK)return;LOK=0;cur.v-=.05;if(!mu&&ac)try{ac.resume();glitch()}catch(x){}if(!fg.animate)return;const R=Math.random,T=f=>{try{f()}catch(e){}},o={duration:1000},K=a=>a.map(k=>({...k,easing:'steps(1)'})),
 P=['0 0','26px -8px','26px -8px','-20px 6px','-20px 6px','10px 0','-6px 2px','0 0'],X=t=>parseFloat(t),
 RT=['0deg','-3deg','-3deg','2.5deg','2.5deg','0deg','1deg','0deg'],SC=['1','1.05 .95','1.05 .95','.96 1.04','.96 1.04','1','1','1'];
 T(()=>FX.fr.animate(K(P.map((t,i)=>({translate:t,rotate:RT[i],scale:SC[i],opacity:i%2?.45:1}))),o));
@@ -707,13 +707,15 @@ const an=()=>{cx.clearRect(0,0,ck.width,ck.height);rg=rg.filter(o=>(o.r+=1.8)<45
 rg.forEach(o=>{cx.globalAlpha=1-o.r/45;cx.beginPath();cx.arc(o.x,o.y,o.r,0,7);cx.lineWidth=2;cx.strokeStyle='rgba(255,0,0,.9)';cx.stroke()});
 if(rg.length)requestAnimationFrame(an)};
 addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('.fg'))){rg.push({x:e.clientX,y:e.clientY,r:2});if(rg.length==1)requestAnimationFrame(an)}});
-let LOK=0,LCD=0;setTimeout(()=>{try{ac=ac||new(window.AudioContext||webkitAudioContext)()}catch(x){}},1500);
+let LOK=0,LCD=0;setTimeout(()=>{try{ac=ac||new(window.AudioContext||webkitAudioContext)();gl()}catch(x){}},1500);
 let nb;const pop=(f,len,v)=>{const T=ac.currentTime;
 if(!nb){nb=ac.createBuffer(1,ac.sampleRate*.03|0,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
 const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=600;lp.connect(ac.destination);
 const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,T);g.gain.linearRampToValueAtTime(v,T+.006);g.gain.exponentialRampToValueAtTime(.0001,T+len);o.connect(g);g.connect(lp);o.start(T);o.stop(T+len+.02);
 const n=ac.createBufferSource(),ng=ac.createGain();n.buffer=nb;ng.gain.setValueAtTime(.12,T);ng.gain.linearRampToValueAtTime(.0001,T+.012);n.connect(ng);ng.connect(lp);n.start(T)};
-addEventListener('pointerdown',e=>{if(mu)return;try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();e.target.closest&&e.target.closest('.fg')?LOK&&pop(95,.14,.4):pop(130,.09,.4)}catch(x){}});
+let gb;const gl=()=>{fetch('glitch.mp3').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).then(d=>{gb=d}).catch(()=>{})},
+glitch=()=>{if(!gb)return pop(95,.14,.4);const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=.7;s.buffer=gb;s.connect(g);g.connect(ac.destination);s.start()};
+addEventListener('pointerdown',e=>{if(mu)return;try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();e.target.closest&&e.target.closest('.fg')?(!gb&&gl()):pop(130,.09,.4)}catch(x){}});
 (()=>{const c=$('fx'),x=c.getContext('2d');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 let w,h,P=[];const rs=()=>{w=c.width=innerWidth;h=c.height=innerHeight};rs();addEventListener('resize',rs);
 for(let i=0;i<45;i++)P.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.4+.3,v:Math.random()*.25+.05,a:Math.random()*.4+.1,d:Math.random()<.25});
