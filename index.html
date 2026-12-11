@@ -440,8 +440,6 @@ html,body{overflow-x:hidden}
 .ch button:hover{color:var(--t);border-color:var(--r)}
 .ch button.on{color:#fff;background:var(--r);border-color:var(--r)}
 .cr{display:flex;gap:6px;margin-top:auto}.cr .cp{flex:1;width:auto;margin-top:0;min-width:0}
-.tpb{flex:none;background:#0d0c0e;color:var(--m);border:1px solid var(--l);border-radius:9px;padding:0 11px;font:12px var(--mf);cursor:pointer;transition:.2s}
-.tpb:hover{color:var(--t);border-color:var(--r)}.tpb.cd{color:#52d18a;border-color:#2f8f5b}
 .fu{font-size:11px;color:var(--m);margin-top:-3px}
 .fn{margin:0 0 6px;font-size:12px;color:var(--m)}
 .pjc{display:flex;flex-direction:column;gap:10px;min-width:0}.pjc h3{white-space:normal;min-width:0;overflow-wrap:anywhere}.pjc p,.pjc .pm span{overflow-wrap:anywhere}.pjc .tag{white-space:nowrap;flex:none}
@@ -506,14 +504,14 @@ cvt=(v,m)=>m==1?v*8:m==2?Math.round(v/8):v,
 ago=t=>{if(!t)return'';const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'только что':m<60?m+' мин назад':m<1440?Math.round(m/60)+' ч назад':Math.round(m/1440)+' дн назад'},
 rr=()=>{const qq=FQ.trim().toLowerCase();let n=0;
 const body=FD.map(([g,nn,a])=>{const l=a.filter(f=>(FS=='all'||sc(f[5])==FS)&&(!qq||(f[0]+' '+f[5]).toLowerCase().includes(qq)));n+=l.length;
-return l.length?`<h3 class=fh>${esc(g)}<small>${nn?esc(nn)+' · ':''}${l.length}</small></h3><div class=fz>${l.map(f=>{const X=cvt(f[1],FC),Z=cvt(f[3],FC);return `<div class="f ${sc(f[5])}"><h3>${esc(f[0])}${f[4]?`<i>${f[4]}</i>`:''}</h3><span class=fs>${esc(f[5])}</span>${f[6]?`<span class=fu>обновлено ${ago(f[6])}</span>`:''}<div class=cr><button class=cp data-c="${X} ${f[2]} ${Z}" title="Скопировать координаты"><span>X<b>${X}</b></span><span>Y<b>${f[2]}</b></span><span>Z<b>${Z}</b></span>${CPI}</button><button class=tpb data-c="/tp ${X} ${f[2]} ${Z}" title="Скопировать команду /tp">/tp</button></div></div>`}).join('')}</div>`:''}).join('');
+return l.length?`<h3 class=fh>${esc(g)}<small>${nn?esc(nn)+' · ':''}${l.length}</small></h3><div class=fz>${l.map(f=>{const X=cvt(f[1],FC),Z=cvt(f[3],FC);return `<div class="f ${sc(f[5])}"><h3>${esc(f[0])}${f[4]?`<i>${f[4]}</i>`:''}</h3><span class=fs>${esc(f[5])}</span>${f[6]?`<span class=fu>обновлено ${ago(f[6])}</span>`:''}<div class=cr><button class=cp data-c="${X} ${f[2]} ${Z}" title="Скопировать координаты"><span>X<b>${X}</b></span><span>Y<b>${f[2]}</b></span><span>Z<b>${Z}</b></span>${CPI}</button></div></div>`}).join('')}</div>`:''}).join('');
 $('fl').innerHTML='<div class=lgd><span><b>↑</b>ферма над адским бедроком</span><span><b>↓</b>ферма под бедроком</span></div>'+(FC?`<p class=fn>Координаты пересчитаны: ${FC==1?'из Незера в Верхний мир (×8)':'из Верхнего мира в Незер (÷8)'}.</p>`:'')+body+(n?'':'<p class=s>Ничего не найдено.</p>')},
 ts=$('ts');let tt=0;
 const toast=m=>{ts.textContent=m;ts.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>ts.classList.remove('on'),1600)},
 cpy=t=>{const ok=()=>toast('Скопировано: '+t),old=()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('Не удалось скопировать')}a.remove()};
 if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,old);else old()};
 const CK='<svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';
-$('fl').onclick=e=>{const t=e.target.closest('.tpb');if(t){cpy(t.dataset.c);t.classList.add('cd');setTimeout(()=>t.classList.remove('cd'),900);return}const b=e.target.closest('.cp');if(!b)return;cpy(b.dataset.c);const o=b.innerHTML;clearTimeout(b._t);if(!b.classList.contains('cd')){b._o=o}
+$('fl').onclick=e=>{const b=e.target.closest('.cp');if(!b)return;cpy(b.dataset.c);const o=b.innerHTML;clearTimeout(b._t);if(!b.classList.contains('cd')){b._o=o}
 b.classList.remove('cd');void b.offsetWidth;b.classList.add('cd');b.innerHTML='<em>Скопировано</em>'+CK;b._t=setTimeout(()=>{b.classList.remove('cd');b.innerHTML=b._o},1300)};
 {const fg=q('.fg')[0];if(fg){const md=document.createElement('div'),N=20,orb=document.createElement('div');md.className='md';
 ['hl'].forEach(c=>{const u=document.createElement('u');u.className=c;md.appendChild(u)});
