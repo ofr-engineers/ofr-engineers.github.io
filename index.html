@@ -449,6 +449,17 @@ html,body{overflow-x:hidden}
 .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--r),var(--R));border-radius:99px;transition:width .9s cubic-bezier(.22,1,.36,1)}
 .pjc.done .pbar i{background:#3fbf7a}.pjc.paused .pbar i{background:#8e8e96}
 .pjc .pm{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--m)}.pjc .pm b{font-size:15px;color:var(--t);font-family:var(--mf)}
+
+.fk{display:flex;flex-direction:column;gap:14px;min-height:170px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.fkt{display:flex;justify-content:space-between;align-items:center;gap:10px}.fkt .n{margin:0;font-size:13px}
+.fk .fkx{margin:0;text-align:left;font-size:clamp(16px,2.2vw,20px);line-height:1.55;min-height:3.2em}
+@media(max-width:700px){.fk .fkx{min-height:9.4em}}
+.fkx.in{animation:fkin .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes fkin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fkb{display:flex;align-items:center;gap:10px;margin-top:auto}.fkb .b{padding:8px 18px;font-size:14px}
+.fkbar{flex:1;height:3px;background:#26262b;border-radius:99px;overflow:hidden}
+.fkbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--r),var(--R))}
+@media (prefers-reduced-motion:reduce){.fkx.in{animation:none}}
 </style><canvas id=fx></canvas><canvas id=ck></canvas><div id=in><u class=ct1>ORDEN FLAMING ROSE // ENGINEERING CORPS</u><u class=ct2>X 000 · Y 128 · Z -000</u><u class=ct3>SYS.BOOT <s>▮▮▮▯</s></u><div class=tt><div class=lo><i></i></div><b>Orden Flaming Rose</b><span>Инженерный отдел</span><em class=pb></em></div></div><header><div class=lg><i></i>OFR · Инженерный корпус</div><nav><a class=on data-p=home>Главная</a><a data-p=info>Информация</a><a data-p=projects>Проекты</a><a data-p=farms>Фермы<svg class=k viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 0-5 5v3H5v14h14V9h-2V6a5 5 0 0 0-5-5zm-3 8V6a3 3 0 0 1 6 0v3z"/></svg></a><a data-p=team>Состав</a><a data-p=rules>Правила</a></nav><a class=b id=login>Войти</a></header><main>
 <section class=p id=home><div class=h><small>Orden Flaming Rose</small><h1>Инженерный корпус</h1><p>Ресурсы, автоматизация и инфраструктура, на которых держится весь Орден.</p><a class=b data-go=info>Об отделе</a> <a class="b o" data-go=farms>Фермы</a></div>
 <h2>Почему Инженерный корпус</h2><p class=s>Основа сильной команды — знания, порядок и общие цели.</p><div class="g g4">
@@ -460,6 +471,8 @@ html,body{overflow-x:hidden}
 <div class=c><b class=n>01</b><h3>Оставь заявку</h3><p>Войди через Discord и заполни анкету.</p></div>
 <div class=c><b class=n>02</b><h3>Пройди отбор</h3><p>Мы рассмотрим заявку и пригласим на беседу.</p></div>
 <div class=c><b class=n>03</b><h3>Стань инженером</h3><p>Получи доступ к разделу «Фермы».</p></div></div>
+<h2>Интересные факты</h2><p class=s>Маленькие секреты этого сайта. Нажми на карточку, чтобы увидеть следующий факт.</p>
+<div class="c fk" id=fk><div class=fkt><span class=tag id=fkg></span><b class=n id=fkn></b></div><p class=fkx id=fkx></p><div class=fkb><button class="b o" id=fkp type=button aria-label="Предыдущий факт">←</button><button class="b o" id=fkq type=button aria-label="Следующий факт">→</button><span class=fkbar><i id=fki></i></span></div></div>
 <div class=fg></div></section>
 <section class=p id=info><h2 class=ttl>Информация об отделе</h2><p class=ld>Инженеры обеспечивают клан ресурсами, занимаются автоматизацией и инфраструктурой.</p><p class=ld style=margin-bottom:8px><b>Какими видами работ они занимаются:</b></p><div class=w>
 <div class=c><b class=n>01</b><h3>Стройка ферм и механизмов</h3></div>
@@ -581,6 +594,33 @@ fetch(API+'/auth',{method:'POST',headers:{'Content-Type':'application/json'},bod
 {const fb=$('fb');fb.innerHTML='<input id=fq type=search placeholder="Поиск фермы…" autocomplete=off><div class=ch id=fs2><button data-s=all class=on>Все</button><button data-s=ok>Работает</button><button data-s=er>Не работает</button><button data-s=wr>Другое</button></div><div class=ch id=fc><button data-m=0 class=on title="Координаты как в таблице">Как есть</button><button data-m=1 title="Незер → Верхний мир (×8)">×8 в Верхний мир</button><button data-m=2 title="Верхний мир → Незер (÷8)">÷8 в Незер</button></div>';
 $('fq').oninput=e=>{FQ=e.target.value;rr()};
 fb.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){FS=b.dataset.s;q('#fs2 button').forEach(x=>x.classList.toggle('on',x==b))}else if(b.dataset.m){FC=+b.dataset.m;q('#fc button').forEach(x=>x.classList.toggle('on',x==b))}else return;rr()}}
+// интересные факты на главной
+{const FK=[
+['Звук','Звук клика не записан: он синтезируется прямо в браузере из 30 миллисекунд шума и короткого тона.'],
+['Звук','Звук глитча — единственный аудиофайл на сайте, он весит около 20 КБ. Все остальные звуки создаёт код.'],
+['Звук','Звук включается только после первого клика: так браузеры защищают людей от сайтов, которые шумят сами по себе.'],
+['Логотип','Большой логотип на главной — не картинка, а объёмная модель из 20 слоёв общей толщиной около 36 пикселей.'],
+['Логотип','Логотип поворачивается лицом к курсору, но не больше чем на 9°. Подведи мышь к краю экрана и посмотри на боковины.'],
+['Анимация','Нажми на логотип: он «глючит» ровно секунду. Звук глитча играет не чаще раза в две секунды, чтобы не превратиться в кашу.'],
+['Анимация','Клик в любом месте страницы рисует красное кольцо, которое расходится и тает меньше чем за секунду.'],
+['Анимация','Наведи курсор на карточку: она приподнимается и наклоняется в твою сторону, максимум на 4°.'],
+['Анимация','Фоновые искры — всего 45 частиц, медленно плывущих вверх. Если в системе включено «уменьшить движение», они не появляются.'],
+['Сайт','Весь сайт — один HTML-файл примерно в 400 КБ: без фреймворков и сторонних скриптов. Внешними остаются только шрифты.'],
+['Сайт','Колёсико мыши на сайте работает с плавной инерцией: прокрутка здесь собственная, а не стандартная браузерная.'],
+['Сайт','Загрузочный экран показывает координаты X 000 · Y 128 · Z -000. Y 128 — первый блок над потолком Незера, где стоят многие наши фермы.'],
+['Состав','Нажми на участника в «Составе»: его скин откроется в 3D, и его можно крутить мышью. Модель рисует собственный WebGL-движок сайта, без three.js.'],
+['Discord','Состав обновляется сам раз в 3 часа: роли, ники и аватарки подтягиваются прямо из Discord.'],
+['Discord','Статусы ферм и проекты меняются командами /сайт и /проект прямо в Discord, без правки кода сайта.'],
+['Фермы','Над списком ферм есть переключатель ×8 и ÷8: он пересчитывает координаты между Незером и Верхним миром.']],
+box=$('fk'),tx=$('fkx'),tga=$('fkg'),nn=$('fkn'),bar=$('fki'),T=9000,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let k=Math.floor(Math.random()*FK.length),ms=0,hold=0;
+const show=n=>{k=(n+FK.length)%FK.length;tx.classList.remove('in');void tx.offsetWidth;tx.textContent=FK[k][1];tga.textContent=FK[k][0];nn.textContent=String(k+1).padStart(2,'0')+' / '+FK.length;tx.classList.add('in');ms=0;bar.style.width='0'};
+show(k);
+$('fkp').onclick=()=>show(k-1);$('fkq').onclick=()=>show(k+1);
+box.onclick=e=>{if(!e.target.closest('button'))show(k+1)};
+box.addEventListener('pointerenter',()=>{hold=1});box.addEventListener('pointerleave',()=>{hold=0});
+box.addEventListener('focusin',()=>{hold=1});box.addEventListener('focusout',()=>{hold=0});
+if(!rm)setInterval(()=>{if(document.hidden||hold)return;ms+=100;bar.style.width=Math.min(100,ms/T*100)+'%';if(ms>=T)show(k+1)},100)}
 // проекты (публичный список)
 {const PS={active:'В работе',paused:'На паузе',done:'Завершён'},ord={active:0,paused:1,done:2},
 draw=P=>{const el=$('pj');if(!P.length){el.innerHTML='<p class=s>Пока нет проектов.</p>';return}
