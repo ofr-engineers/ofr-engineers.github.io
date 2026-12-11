@@ -460,6 +460,52 @@ html,body{overflow-x:hidden}
 .fkbar{flex:1;height:3px;background:#26262b;border-radius:99px;overflow:hidden}
 .fkbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--r),var(--R))}
 @media (prefers-reduced-motion:reduce){.fkx.in{animation:none}}
+
+.knt{position:fixed;right:-34px;bottom:16vh;z-index:80;width:150px;padding:0;margin:0;background:none;border:0;cursor:pointer;transform:translateX(112%);transition:transform .75s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 8px 18px #000c) drop-shadow(0 0 22px #a3121f66);-webkit-tap-highlight-color:transparent}
+.knt[hidden]{display:none}
+.knt.in{transform:translateX(0)}.knt.in:hover{transform:translateX(-26px)}
+.knt .kv{display:block;width:100%;height:auto;transform-origin:85% 100%}
+.knt.in .kv{animation:knbob 2.6s ease-in-out infinite}
+@keyframes knbob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
+.knt .kp{transform-box:fill-box;transform-origin:0 100%;animation:knp 1.8s ease-in-out infinite}
+@keyframes knp{0%,100%{transform:rotate(0)}50%{transform:rotate(7deg)}}
+.knt .ke{animation:kne 1.4s ease-in-out infinite}
+@keyframes kne{0%,100%{opacity:1}50%{opacity:.5}}
+.kb{position:absolute;bottom:calc(100% + 4px);right:52px;width:150px;padding:9px 12px;font:12.5px/1.4 Comfortaa,sans-serif;color:var(--t);text-align:left;background:#1a1013f2;border:1px solid var(--r);border-radius:10px 10px 2px 10px;opacity:0;transform:translateY(6px) scale(.96);transition:opacity .4s .5s,transform .4s .5s;pointer-events:none}
+.knt.in .kb{opacity:1;transform:none}
+@media(max-width:700px){.knt{width:112px;right:-26px;bottom:12vh}.kb{width:128px;right:36px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.knt{transform:none;opacity:0;transition:opacity .3s}.knt.in,.knt.in:hover{transform:none;opacity:1}.knt .kv,.knt .kp,.knt .ke{animation:none}}
+#ord{position:fixed;inset:0;z-index:350;display:flex;align-items:center;justify-content:center;padding:3vh 4vw;opacity:0;transition:opacity .35s}
+#ord[hidden]{display:none}#ord.on{opacity:1}
+.ordb{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 12%,#5a0a12d9,#0a0709f5 72%);backdrop-filter:blur(5px)}
+.ordb s{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 8px #ff7a1a;opacity:0;animation:orde var(--d,7s) linear var(--t,0s) infinite}
+@keyframes orde{0%{transform:translateY(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-105vh) translateX(34px);opacity:0}}
+.ordc,.ordc *{-webkit-user-select:text;user-select:text}
+.ordc{position:relative;width:min(780px,100%);max-height:94vh;overflow:auto;padding:36px 40px 30px;background:linear-gradient(165deg,#1d1316,#110c0e);border:1px solid #5a1a22;border-radius:4px;box-shadow:0 0 0 1px #e0394a2e,0 34px 90px #000b,0 0 90px #a3121f3d;transform:translateY(24px) scale(.97);transition:transform .5s cubic-bezier(.22,1,.36,1);scrollbar-width:thin;scrollbar-color:#5a1a22 transparent}
+#ord.on .ordc{transform:none}
+.ordc:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,#e0394a,#f0b90b,#e0394a,transparent);background-size:200% 100%;animation:ordsh 4s linear infinite}
+@keyframes ordsh{to{background-position:-200% 0}}
+.ordx{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--l);background:#0d0b0c;color:var(--m);font-size:15px;cursor:pointer;transition:.2s}
+.ordx:hover{color:#fff;border-color:var(--R);transform:rotate(90deg)}
+.ordh{display:flex;align-items:center;gap:16px;margin:0 0 4px;padding-right:40px}
+.ordh svg{width:62px;height:62px;flex:none;filter:drop-shadow(0 0 14px #e0394a77)}
+.ordh small{display:block;font:11px var(--mf);letter-spacing:.22em;text-transform:uppercase;color:#f0b90b}
+.ordh h2{margin:3px 0 0;padding:0;border:0;font:800 clamp(21px,4vw,31px)/1.15 var(--hf);text-transform:uppercase;letter-spacing:.06em;color:#fff}
+.ordi{font-size:16px;margin:18px 0 0}.ordi b{color:#fff}
+.ordl{list-style:none;margin:14px 0 18px;padding:0;display:grid;gap:9px}
+.ordl li{display:grid;grid-template-columns:46px 1fr;gap:10px;align-items:baseline;padding:11px 14px;background:#ffffff08;border:1px solid #ffffff12;border-left:3px solid var(--R);border-radius:6px;font-size:15px;line-height:1.55;opacity:0;transform:translateX(-12px)}
+#ord.on .ordl li{animation:ordli .5s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i) * 70ms + 250ms)}
+@keyframes ordli{to{opacity:1;transform:none}}
+.ordl i{font:700 13px var(--mf);font-style:normal;color:#f0b90b}
+.ordl em{color:var(--m);font-style:italic}.ordl a{color:#ff8a8f}
+.ordn{margin:0 0 14px}.ordn b{color:#fff}
+.ordw{display:flex;gap:10px;align-items:baseline;padding:10px 14px;margin:8px 0;border:1px solid #f0b90b55;background:#f0b90b12;border-radius:6px;font-size:14px;color:#ffe9b0}
+.ordp{margin:14px 0 0;font-size:14px;font-style:italic;color:var(--m)}.ordp b{color:#d8c6c8;font-weight:600}
+.ordcta{margin-top:22px;padding:20px;text-align:center;border:1px solid #e0394a55;background:radial-gradient(ellipse at 50% 0,#a3121f33,transparent 70%);border-radius:8px}
+.ordcta p{margin:0 0 14px}.ordcta a.b{text-decoration:none;color:#fff}
+.ordcta span{display:block;margin-top:12px;font:12px var(--mf);color:var(--m)}
+@media(max-width:600px){.ordc{padding:28px 18px 22px}.ordl li{grid-template-columns:38px 1fr;padding:10px 11px;font-size:14px}.ordh svg{width:48px;height:48px}.ordcta .b{display:block;margin:8px 0}}
+@media(prefers-reduced-motion:reduce){.ordb s,.ordc:before{animation:none}.ordl li{opacity:1;transform:none;animation:none!important}.ordc{transition:none;transform:none}}
 </style><canvas id=fx></canvas><canvas id=ck></canvas><div id=in><u class=ct1>ORDEN FLAMING ROSE // ENGINEERING CORPS</u><u class=ct2>X 000 · Y 128 · Z -000</u><u class=ct3>SYS.BOOT <s>▮▮▮▯</s></u><div class=tt><div class=lo><i></i></div><b>Orden Flaming Rose</b><span>Инженерный отдел</span><em class=pb></em></div></div><header><div class=lg><i></i>OFR · Инженерный корпус</div><nav><a class=on data-p=home>Главная</a><a data-p=info>Информация</a><a data-p=projects>Проекты</a><a data-p=farms>Фермы<svg class=k viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 0-5 5v3H5v14h14V9h-2V6a5 5 0 0 0-5-5zm-3 8V6a3 3 0 0 1 6 0v3z"/></svg></a><a data-p=team>Состав</a><a data-p=rules>Правила</a></nav><a class=b id=login>Войти</a></header><main>
 <section class=p id=home><div class=h><small>Orden Flaming Rose</small><h1>Инженерный корпус</h1><p>Ресурсы, автоматизация и инфраструктура, на которых держится весь Орден.</p><a class=b data-go=info>Об отделе</a> <a class="b o" data-go=farms>Фермы</a></div>
 <h2>Почему Инженерный корпус</h2><p class=s>Основа сильной команды — знания, порядок и общие цели.</p><div class="g g4">
@@ -494,7 +540,49 @@ html,body{overflow-x:hidden}
 <div class=c><h3>1. Эксплуатация ферм</h3><p>Перед началом работы с любой фермой убедитесь, что вы полностью понимаете принцип её устройства.</p><p><b>Правило:</b> Если вы не знакомы с механизмом, вы обязаны проконсультироваться с Главой инженеров или его Заместителем.</p><p><i>Исключение:</i> Если вы на 100% уверены в своих знаниях и умеете пользоваться данной фермой, предварительный опрос не требуется.</p></div>
 <div class=c><h3>2. Управление ресурсами</h3><p>Склад инженерного отдела — это наш общий склад для реализации важных проектов.</p><p><b>Запрещено:</b> Брать любые ресурсы с инженерного склада без предварительного согласования.</p><p><b>Порядок действий:</b> Для получения материалов необходимо запросить разрешение у Главы отдела или его Заместителя.</p></div>
 <div class=c><h3>3. Строительство новых ферм</h3><p>Мы приветствуем инициативу, но каждая постройка должна быть целесообразной и безопасной.</p><p><b>Правило:</b> Перед началом строительства любой фермы вы должны получить одобрение от Главы инженеров.</p><p><i>Обоснование:</i> Некоторые виды ферм могут быть недопустимы или запрещены правилами сервера «Sakeva» (например, из-за нагрузки на сервер или баланса).</p></div></section>
-</main><div id=md hidden><div class=pc id=pc><button id=x aria-label="Закрыть">✕</button><img id=cd class=cd alt="Карточка игрока" hidden><img id=pk class="sk px" alt="Скин"><canvas id=sv class=sv hidden></canvas><small id=sh class=hn hidden>Потяни, чтобы покрутить · колёсико — приблизить</small><h3 id=pn></h3><div class=dd><img id=da class=da alt="" hidden><span id=ph></span><a id=pl target=_blank rel=noopener hidden>Открыть в Discord</a></div><p>Звание в Ордене: <span class=rb id=pb></span><b id=pr></b></p><span class=tag id=pt></span></div></div><div id=ts></div><footer><div class=so><a href="https://discord.gg/hZ3uYpgQv" target=_blank rel=noopener title="Discord" aria-label=Discord><svg viewBox="0 0 24 24"><path d="M20.3 4.4A19 19 0 0 0 15.6 3l-.2.4a17 17 0 0 1 4 1.9 14 14 0 0 0-14.8 0 17 17 0 0 1 4-1.9L8.4 3a19 19 0 0 0-4.7 1.4C.7 8.800 0 13.200.3 17.500a19 19 0 0 0 5.800 2.900l1.200-2a12 12 0 0 1-1.900-.9l.5-.4a13.500 13.500 0 0 0 11.600 0l.5.4c-.6.400-1.200.700-1.900.900l1.200 2a19 19 0 0 0 5.800-2.900c.4-5-.7-9.300-3.400-13.100zM8.500 14.900c-1.100 0-2-1-2-2.200s.9-2.200 2-2.200 2 1 2 2.200-.9 2.200-2 2.200zm7 0c-1.100 0-2-1-2-2.200s.9-2.200 2-2.200 2 1 2 2.200-.9 2.200-2 2.200z"/></svg></a><a href="https://diter5.github.io/Orden-Flaming-Rose/" target=_blank rel=noopener title="Сайт ОФР" aria-label="Сайт ОФР"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.900 6h-3a15.500 15.500 0 0 0-1.400-3.600A8 8 0 0 1 18.900 8zM12 4c.800 1.200 1.500 2.500 1.900 4h-3.800c.4-1.500 1.100-2.800 1.900-4zM4.300 14a8 8 0 0 1 0-4h3.400a16 16 0 0 0 0 4H4.300zm.8 2h3a15.500 15.500 0 0 0 1.400 3.600A8 8 0 0 1 5.100 16zm3-8h-3a8 8 0 0 1 4.400-3.600C8.900 5.500 8.500 6.700 8.100 8zM12 20c-.8-1.200-1.500-2.500-1.900-4h3.800c-.4 1.500-1.100 2.800-1.900 4zm2.300-6H9.700a14 14 0 0 1 0-4h4.600a14 14 0 0 1 0 4zm.2 5.600c.6-1.100 1.100-2.300 1.400-3.600h3a8 8 0 0 1-4.400 3.600zm1.600-5.600a16 16 0 0 0 0-4h3.400a8 8 0 0 1 0 4h-3.400z"/></svg></a></div>© 2026 Orden Flaming Rose · Инженерный корпус<br>Неофициальный продукт Minecraft. Не связан с Mojang или Microsoft.</footer>
+</main><div id=md hidden><div class=pc id=pc><button id=x aria-label="Закрыть">✕</button><img id=cd class=cd alt="Карточка игрока" hidden><img id=pk class="sk px" alt="Скин"><canvas id=sv class=sv hidden></canvas><small id=sh class=hn hidden>Потяни, чтобы покрутить · колёсико — приблизить</small><h3 id=pn></h3><div class=dd><img id=da class=da alt="" hidden><span id=ph></span><a id=pl target=_blank rel=noopener hidden>Открыть в Discord</a></div><p>Звание в Ордене: <span class=rb id=pb></span><b id=pr></b></p><span class=tag id=pt></span></div></div><div id=ts></div><footer><div class=so><a href="https://discord.gg/hZ3uYpgQv" target=_blank rel=noopener title="Discord" aria-label=Discord><svg viewBox="0 0 24 24"><path d="M20.3 4.4A19 19 0 0 0 15.6 3l-.2.4a17 17 0 0 1 4 1.9 14 14 0 0 0-14.8 0 17 17 0 0 1 4-1.9L8.4 3a19 19 0 0 0-4.7 1.4C.7 8.800 0 13.200.3 17.500a19 19 0 0 0 5.800 2.900l1.200-2a12 12 0 0 1-1.900-.9l.5-.4a13.500 13.500 0 0 0 11.600 0l.5.4c-.6.400-1.200.700-1.900.900l1.200 2a19 19 0 0 0 5.800-2.900c.4-5-.7-9.300-3.400-13.100zM8.500 14.900c-1.100 0-2-1-2-2.200s.9-2.200 2-2.200 2 1 2 2.200-.9 2.200-2 2.200zm7 0c-1.100 0-2-1-2-2.200s.9-2.200 2-2.200 2 1 2 2.200-.9 2.200-2 2.200z"/></svg></a><a href="https://diter5.github.io/Orden-Flaming-Rose/" target=_blank rel=noopener title="Сайт ОФР" aria-label="Сайт ОФР"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.900 6h-3a15.500 15.500 0 0 0-1.400-3.600A8 8 0 0 1 18.900 8zM12 4c.800 1.200 1.500 2.500 1.900 4h-3.800c.4-1.500 1.100-2.800 1.900-4zM4.300 14a8 8 0 0 1 0-4h3.400a16 16 0 0 0 0 4H4.300zm.8 2h3a15.500 15.500 0 0 0 1.400 3.600A8 8 0 0 1 5.100 16zm3-8h-3a8 8 0 0 1 4.400-3.600C8.900 5.500 8.500 6.700 8.100 8zM12 20c-.8-1.200-1.500-2.500-1.900-4h3.800c-.4 1.500-1.100 2.800-1.900 4zm2.300-6H9.700a14 14 0 0 1 0-4h4.600a14 14 0 0 1 0 4zm.2 5.600c.6-1.100 1.100-2.300 1.400-3.600h3a8 8 0 0 1-4.400 3.600zm1.600-5.600a16 16 0 0 0 0-4h3.400a8 8 0 0 1 0 4h-3.400z"/></svg></a></div>© 2026 Orden Flaming Rose · Инженерный корпус<br>Сайт был сделан для Инженерного отдела клана «Орден Пылающей Розы» участником клана diteryx.<br>Неофициальный продукт Minecraft. Не связан с Mojang или Microsoft.</footer>
+<svg width=0 height=0 style="position:absolute" aria-hidden=true focusable=false><defs>
+<linearGradient id=knS x1=0 y1=0 x2=1 y2=0><stop offset=0 stop-color=#d5dae3 /><stop offset=.5 stop-color=#8a919e /><stop offset=1 stop-color=#4a505c /></linearGradient>
+<linearGradient id=knR x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color=#ff4a58 /><stop offset=1 stop-color=#7d0b17 /></linearGradient>
+<linearGradient id=knG x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color=#ffe27a /><stop offset=1 stop-color=#b9801a /></linearGradient>
+<symbol id=knEm viewBox="0 0 64 64"><path d="M32 3 56 11v21c0 15-10 25-24 30C18 57 8 47 8 32V11z" fill=#5a0a12 stroke=url(#knG) stroke-width=3 /><path d="M32 12c4 9 13 11 11 22-1 7-6 11-11 11s-10-4-11-11c-2-10 7-13 11-22z" fill=#ffae2b /><circle cx=32 cy=38 r=9 fill=#d1303d /><circle cx=32 cy=38 r=5.5 fill=none stroke=#5a0a12 stroke-width=1.7 /><circle cx=32 cy=38 r=2.2 fill=#5a0a12 /></symbol>
+</defs></svg>
+<button class=knt id=knt type=button hidden aria-label="Рыцарь Ордена Пылающей Розы: открыть анкету для вступления"><span class=kb>Эй, путник! Орден Пылающей Розы ждёт тебя.</span>
+<svg class=kv viewBox="0 0 150 230" aria-hidden=true>
+<g class=kp><path d="M98 26C112 0 142 4 150 36 136 28 122 32 112 48 110 40 104 32 98 26z" fill=url(#knR) /><path d="M96 30C106 14 126 14 136 30 124 26 112 32 106 44z" fill=#ff8a7a opacity=.45 /></g>
+<path d="M30 94C58 84 110 84 142 98L150 230H14z" fill=url(#knS) stroke=#2b2f38 stroke-width=2 />
+<path d="M30 94C58 84 110 84 142 98" fill=none stroke=url(#knG) stroke-width=5 stroke-linecap=round />
+<path d="M70 118h64v66c0 14-14 24-32 30-18-6-32-16-32-30z" fill=#2b2f38 opacity=.3 />
+<path d="M52 76h64v18c-14 7-50 7-64 0z" fill=#59606c stroke=#2b2f38 stroke-width=2 />
+<path d="M50 76V44C50 22 66 8 84 8s34 14 34 36v32z" fill=url(#knS) stroke=#2b2f38 stroke-width=2.5 />
+<path d="M84 8v68" stroke=#2b2f38 stroke-width=2 />
+<rect x=50 y=39 width=48 height=10 rx=2.5 fill=#150809 /><rect class=ke x=53 y=42 width=40 height=4 rx=2 fill=#ff8a1f />
+<path d="M54 58h36M54 64h36" stroke=#2b2f38 stroke-width=2 stroke-linecap=round />
+<path d="M66 10C76 0 98 2 104 16" fill=none stroke=url(#knG) stroke-width=4 stroke-linecap=round />
+<g transform="translate(-4 110)"><path d="M8 0h60v52c0 26-20 40-30 46C28 92 8 78 8 52z" fill=#7a0f1b stroke=url(#knG) stroke-width=4.5 /><use href=#knEm x=14 y=14 width=48 height=48 /></g>
+</svg></button>
+<div id=ord hidden role=dialog aria-modal=true aria-labelledby=ordt><div class=ordb><s style="left:6%;--d:7s;--t:0s"></s><s style="left:15%;--d:9s;--t:2s"></s><s style="left:27%;--d:8s;--t:4s"></s><s style="left:38%;--d:10s;--t:1s"></s><s style="left:49%;--d:7.5s;--t:3s"></s><s style="left:58%;--d:9.5s;--t:5s"></s><s style="left:69%;--d:8.5s;--t:.5s"></s><s style="left:79%;--d:10s;--t:2.5s"></s><s style="left:88%;--d:7s;--t:4.5s"></s><s style="left:95%;--d:9s;--t:1.5s"></s></div>
+<div class=ordc><button class=ordx id=ordx type=button aria-label="Закрыть">✕</button>
+<div class=ordh><svg viewBox="0 0 64 64" aria-hidden=true><use href=#knEm /></svg><div><small>Орден Пылающей Розы</small><h2 id=ordt>Анкета для вступления</h2></div></div>
+<p class=ordi>Для вступления в Орден вам необходимо <b>заполнить анкету</b>:</p>
+<ol class=ordl>
+<li style=--i:0><i>[1]</i><span>Ваш возраст и никнейм в Minecraft: <em>(минимум 15 лет)</em></span></li>
+<li style=--i:1><i>[2]</i><span>Что вам больше всего нравится в <em>Minecraft</em> (копать, строить, исследовать новые локации):</span></li>
+<li style=--i:2><i>[3]</i><span>Ваш средний онлайн в сутки (в часах):</span></li>
+<li style=--i:3><i>[4]</i><span>Как давно вы играете в <em>Minecraft</em>?</span></li>
+<li style=--i:4><i>[5]</i><span>Расскажите о себе! <em>(минимум 20 слов)</em></span></li>
+<li style=--i:5><i>[6]</i><span>В чём вы особенно хороши в <em>Minecraft</em>?</span></li>
+<li style=--i:6><i>[7]</i><span>Чем вы можете быть полезны Ордену?</span></li>
+<li style=--i:7><i>[8]</i><span>Почему мы должны принять именно вас? <em>(ваши отличительные качества)</em></span></li>
+<li style=--i:8><i>[9]</i><span>Как вы узнали об Ордене? <em>(кто дал ссылку, где нашли информацию и т. д.)</em></span></li>
+<li style=--i:9><i>[10]</i><span>Ваша специализация <em>(можно выбрать на <a href="https://diter5.github.io/Orden-Flaming-Rose/" target=_blank rel="noopener noreferrer">сайте Ордена</a>)</em></span></li>
+</ol>
+<p class=ordn>После одобрения анкеты вы будете приглашены <b>на личное собеседование с магистром</b>.</p>
+<div class=ordw><span>⚠️</span><b>Несерьёзные («рофл») анкеты — тайм-аут на 1 день.</b></div>
+<div class=ordw><span>⚠️</span><b>Заполняйте анкету внимательно, не спеша, соблюдая все пункты и вдумываясь в каждый вопрос.</b></div>
+<p class=ordp>📜 <b>P.S. Высший состав Ордена не обязан объяснять причины возможного отказа.</b></p>
+<div class=ordcta><p>Заявку можно оставить здесь:</p><a class=b href="https://discord.gg/AJgYrsgRQ" target=_blank rel="noopener noreferrer">Подать заявку в Discord</a> <button class="b o" id=ordcp type=button>Скопировать анкету</button><span>https://discord.gg/AJgYrsgRQ</span></div>
+</div></div>
 <script>
 const CID='1569455476557750357',API='https://ofr-apply.diteryxlayer.workers.dev',GID='941048814805073981',RID='1221224270949253210',RL=['1221224270949253210','1466552688723628296','1466552371201970278'],$=i=>document.getElementById(i),q=x=>document.querySelectorAll(x),
 R=['Лидер отдела','Зам. лидера','Инженер'],
@@ -567,7 +655,7 @@ const ms=Math.max(650,Math.min(1400,500+Math.abs(d)*.2)),t0=performance.now(),ez
 addEventListener('wheel',()=>cancelAnimationFrame(na),{passive:true});addEventListener('touchstart',()=>cancelAnimationFrame(na),{passive:true});
 {if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let tg=scrollY,cu=scrollY,rf=0;const mx=()=>document.documentElement.scrollHeight-innerHeight,
 lp=()=>{cu+=(tg-cu)*.1;if(Math.abs(tg-cu)<.5){cu=tg;scrollTo(0,cu);rf=0;return}scrollTo(0,cu);rf=requestAnimationFrame(lp)};
-addEventListener('wheel',e=>{if(e.ctrlKey||e.defaultPrevented||(e.target.closest&&e.target.closest('#md,textarea,input')))return;e.preventDefault();
+addEventListener('wheel',e=>{if(e.ctrlKey||e.defaultPrevented||(e.target.closest&&e.target.closest('#md,#ord,textarea,input')))return;e.preventDefault();
 if(!rf){tg=cu=scrollY}tg=Math.max(0,Math.min(mx(),tg+e.deltaY*(e.deltaMode==1?33:1)));if(!rf)rf=requestAnimationFrame(lp)},{passive:false});
 addEventListener('scroll',()=>{if(!rf||Math.abs(scrollY-cu)>4){cancelAnimationFrame(rf);rf=0;tg=cu=scrollY}},{passive:true})}}
 q('nav a[data-p]').forEach(a=>a.onclick=()=>go(a.dataset.p));
@@ -601,6 +689,8 @@ fb.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){F
 ['Звук','Звук включается только после первого клика: так браузеры защищают людей от сайтов, которые шумят сами по себе.'],
 ['Логотип','Большой логотип на главной — не картинка, а объёмная модель из 20 слоёв общей толщиной около 36 пикселей.'],
 ['Логотип','Логотип поворачивается лицом к курсору, но не больше чем на 9°. Подведи мышь к краю экрана и посмотри на боковины.'],
+['Логотип','Нажми на логотип отдела на главной странице: тебя ждёт классная анимация и звук.'],
+['Пасхалка','Говорят, иногда из-за правого края экрана выглядывает рыцарь. Не упусти момент и нажми на него.'],
 ['Анимация','Нажми на логотип: он «глючит» ровно секунду. Звук глитча играет не чаще раза в две секунды, чтобы не превратиться в кашу.'],
 ['Анимация','Клик в любом месте страницы рисует красное кольцо, которое расходится и тает меньше чем за секунду.'],
 ['Анимация','Наведи курсор на карточку: она приподнимается и наклоняется в твою сторону, максимум на 4°.'],
@@ -621,6 +711,29 @@ box.onclick=e=>{if(!e.target.closest('button'))show(k+1)};
 box.addEventListener('pointerenter',()=>{hold=1});box.addEventListener('pointerleave',()=>{hold=0});
 box.addEventListener('focusin',()=>{hold=1});box.addEventListener('focusout',()=>{hold=0});
 if(!rm)setInterval(()=>{if(document.hidden||hold)return;ms+=100;bar.style.width=Math.min(100,ms/T*100)+'%';if(ms>=T)show(k+1)},100)}
+// пасхалка: рыцарь Ордена Пылающей Розы
+{const kn=$('knt'),od=$('ord'),ox=$('ordx'),rnd=(a,b)=>a+Math.random()*(b-a);
+let open=0,tm=0,hideT=0;
+const live=()=>!!(ac&&!mu&&ac.state=='running'),
+clink=()=>{try{if(!live())return;const t=ac.currentTime;[[880,0],[1320,.08]].forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.1,t+d+.005);g.gain.exponentialRampToValueAtTime(.0001,t+d+.4);o.connect(g);g.connect(ac.destination);o.start(t+d);o.stop(t+d+.45)})}catch(e){}},
+whoosh=()=>{try{if(!live())return;const t=ac.currentTime,n=ac.sampleRate*.7|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(260,t);f.frequency.exponentialRampToValueAtTime(2600,t+.55);
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.12);g.gain.exponentialRampToValueAtTime(.001,t+.7);s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t)}catch(e){}},
+schedule=ms=>{clearTimeout(tm);tm=setTimeout(peek,ms)},
+hide=()=>{kn.classList.remove('in');setTimeout(()=>{if(!kn.classList.contains('in'))kn.hidden=true},800)},
+retreat=()=>{if(kn.matches(':hover')){hideT=setTimeout(retreat,2500);return}hide();schedule(rnd(75e3,150e3))},
+peek=()=>{clearTimeout(hideT);if(document.hidden||open||$('in')||document.body.style.overflow=='hidden'){schedule(8e3);return}
+kn.hidden=false;void kn.offsetWidth;kn.classList.add('in');clink();hideT=setTimeout(retreat,8e3)},
+openOrd=()=>{if(open)return;open=1;clearTimeout(hideT);clearTimeout(tm);hide();od.hidden=false;void od.offsetWidth;od.classList.add('on');document.body.style.overflow='hidden';ox.focus({preventScroll:true});whoosh()},
+closeOrd=()=>{if(!open)return;open=0;od.classList.remove('on');setTimeout(()=>{if(!open)od.hidden=true},350);document.body.style.overflow='';schedule(rnd(300e3,480e3))};
+kn.onclick=openOrd;ox.onclick=closeOrd;od.querySelector('.ordb').onclick=closeOrd;
+od.addEventListener('click',e=>{if(e.target==od)closeOrd()});
+addEventListener('keydown',e=>{if(e.key=='Escape')closeOrd()});
+$('ordcp').onclick=()=>{const t=[...od.querySelectorAll('.ordl li')].map(li=>li.querySelector('i').textContent+' '+li.querySelector('span').textContent.trim()).join('\n'),
+done=()=>toast('Анкета скопирована'),old=()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){toast('Не удалось скопировать')}a.remove()};
+if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done,old);else old()};
+addEventListener('ofr-knight',()=>{clearTimeout(tm);peek()});
+schedule(rnd(35e3,60e3))}
 // проекты (публичный список)
 {const PS={active:'В работе',paused:'На паузе',done:'Завершён'},ord={active:0,paused:1,done:2},
 draw=P=>{const el=$('pj');if(!P.length){el.innerHTML='<p class=s>Пока нет проектов.</p>';return}
