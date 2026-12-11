@@ -444,13 +444,13 @@ html,body{overflow-x:hidden}
 .tpb:hover{color:var(--t);border-color:var(--r)}.tpb.cd{color:#52d18a;border-color:#2f8f5b}
 .fu{font-size:11px;color:var(--m);margin-top:-3px}
 .fn{margin:0 0 6px;font-size:12px;color:var(--m)}
-.pc{display:flex;flex-direction:column;gap:10px}
-.pc .pt{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.pc h3{margin:0;font-size:17px}
-.pc p{margin:0}.pc .po{font-size:13px;color:var(--m)}.pc .po b{color:var(--t);font-weight:600}.pc .pd{font-size:14px}
+.pjc{display:flex;flex-direction:column;gap:10px;min-width:0}.pjc h3{white-space:normal;min-width:0;overflow-wrap:anywhere}.pjc p,.pjc .pm span{overflow-wrap:anywhere}.pjc .tag{white-space:nowrap;flex:none}
+.pjc .pjt{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.pjc h3{margin:0;font-size:17px}
+.pjc p{margin:0}.pjc .po{font-size:13px;color:var(--m)}.pjc .po b{color:var(--t);font-weight:600}.pjc .pd{font-size:14px}
 .pbar{height:6px;background:#26262b;border-radius:99px;overflow:hidden}
 .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--r),var(--R));border-radius:99px;transition:width .9s cubic-bezier(.22,1,.36,1)}
-.pc.done .pbar i{background:#3fbf7a}.pc.paused .pbar i{background:#8e8e96}
-.pc .pm{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--m)}.pc .pm b{font-size:15px;color:var(--t);font-family:var(--mf)}
+.pjc.done .pbar i{background:#3fbf7a}.pjc.paused .pbar i{background:#8e8e96}
+.pjc .pm{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--m)}.pjc .pm b{font-size:15px;color:var(--t);font-family:var(--mf)}
 </style><canvas id=fx></canvas><canvas id=ck></canvas><div id=in><u class=ct1>ORDEN FLAMING ROSE // ENGINEERING CORPS</u><u class=ct2>X 000 · Y 128 · Z -000</u><u class=ct3>SYS.BOOT <s>▮▮▮▯</s></u><div class=tt><div class=lo><i></i></div><b>Orden Flaming Rose</b><span>Инженерный отдел</span><em class=pb></em></div></div><header><div class=lg><i></i>OFR · Инженерный корпус</div><nav><a class=on data-p=home>Главная</a><a data-p=info>Информация</a><a data-p=projects>Проекты</a><a data-p=farms>Фермы<svg class=k viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 0-5 5v3H5v14h14V9h-2V6a5 5 0 0 0-5-5zm-3 8V6a3 3 0 0 1 6 0v3z"/></svg></a><a data-p=team>Состав</a><a data-p=rules>Правила</a></nav><a class=b id=login>Войти</a></header><main>
 <section class=p id=home><div class=h><small>Orden Flaming Rose</small><h1>Инженерный корпус</h1><p>Ресурсы, автоматизация и инфраструктура, на которых держится весь Орден.</p><a class=b data-go=info>Об отделе</a> <a class="b o" data-go=farms>Фермы</a></div>
 <h2>Почему Инженерный корпус</h2><p class=s>Основа сильной команды — знания, порядок и общие цели.</p><div class="g g4">
@@ -586,7 +586,7 @@ fb.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){F
 // проекты (публичный список)
 {const PS={active:'В работе',paused:'На паузе',done:'Завершён'},ord={active:0,paused:1,done:2},
 draw=P=>{const el=$('pj');if(!P.length){el.innerHTML='<p class=s>Пока нет проектов.</p>';return}
-el.innerHTML=[...P].sort((a,b)=>(ord[a.s]??3)-(ord[b.s]??3)).map(p=>`<div class="c pc ${p.s}"><div class=pt><h3>${esc(p.n)}</h3><span class="tag ${p.s=='done'?'ok':p.s=='paused'?'wr':''}">${PS[p.s]||''}</span></div>${p.o?`<p class=po>Ответственный: <b>${esc(p.o)}</b></p>`:''}${p.d?`<p class=pd>${esc(p.d)}</p>`:''}<div class=pbar><i style="width:${Math.max(0,Math.min(100,+p.p||0))}%"></i></div><div class=pm><b>${+p.p||0}%</b><span>${p.t?'обновлён '+ago(p.t):''}</span></div></div>`).join('')};
+el.innerHTML=[...P].sort((a,b)=>(ord[a.s]??3)-(ord[b.s]??3)).map(p=>`<div class="c pjc ${p.s}"><div class=pjt><h3>${esc(p.n)}</h3><span class="tag ${p.s=='done'?'ok':p.s=='paused'?'wr':''}">${PS[p.s]||''}</span></div>${p.o?`<p class=po>Ответственный: <b>${esc(p.o)}</b></p>`:''}${p.d?`<p class=pd>${esc(p.d)}</p>`:''}<div class=pbar><i style="width:${Math.max(0,Math.min(100,+p.p||0))}%"></i></div><div class=pm><b>${+p.p||0}%</b><span>${p.t?'обновлён '+ago(p.t):''}</span></div></div>`).join('')};
 fetch(API+'/projects').then(r=>r.ok?r.json():Promise.reject()).then(draw).catch(()=>{$('pj').innerHTML='<p class=s>Не удалось загрузить проекты.</p>'})}
 gs();if(s.a)ld();
 const sp=()=>{let c='home';q('nav a[data-p]').forEach(a=>{if($(a.dataset.p).getBoundingClientRect().top<=innerHeight*.35)c=a.dataset.p});
