@@ -487,7 +487,7 @@ html,body{overflow-x:hidden}
 .kns .kgl{animation:kgl 3.4s ease-in-out infinite}
 @keyframes kgl{0%{transform:translateY(0);opacity:0}15%{opacity:1}60%,100%{transform:translateY(90px);opacity:0}}
 #kn.out .knsw{transform:translate(-50px,-340px) rotate(35deg);opacity:0;pointer-events:none}
-.knk{position:fixed;right:-4px;bottom:-4px;height:var(--kh);width:calc(var(--kh)*.606);padding:0;background:none;border:0;cursor:pointer;transform:translateX(125%);transition:transform .9s cubic-bezier(.34,1.4,.64,1);filter:drop-shadow(0 10px 16px #000c) drop-shadow(0 0 22px #a3121f66)}
+.knk{position:fixed;right:-4px;bottom:0;height:var(--kh);width:calc(var(--kh)*.606);padding:0;background:none;border:0;cursor:pointer;transform:translateX(125%);transition:transform .9s cubic-bezier(.34,1.4,.64,1);filter:drop-shadow(0 10px 16px #000c) drop-shadow(0 0 22px #a3121f66)}
 .knk svg{width:100%;height:100%;display:block}
 #kn.out .knk{transform:none;transition-delay:.45s}
 #kn.out .knk:hover{transform:translateX(-14px) scale(1.03);transition-delay:0s}
@@ -568,8 +568,38 @@ clip-path:inset(0 0 100% 0);scrollbar-width:thin;scrollbar-color:#8a6a38 transpa
 .rc h3{margin:0;font-size:15px}.rc small{color:var(--m);font-size:11px}
 .rs{margin-left:auto;font:700 22px var(--mf);color:var(--R)}.rs small{font-size:11px;color:var(--m)}
 .rc p{white-space:pre-wrap;overflow-wrap:anywhere}.rc .rdl{padding:5px 14px;font-size:11px}
-</style><canvas id=fx></canvas><canvas id=ck></canvas><div id=in><u class=ct1>ORDEN FLAMING ROSE // ENGINEERING CORPS</u><u class=ct2>X 000 · Y 128 · Z -000</u><u class=ct3>SYS.BOOT <s>▮▮▮▯</s></u><div class=tt><div class=lo><i></i></div><b>Orden Flaming Rose</b><span>Инженерный отдел</span><em class=pb></em></div></div><header><div class=lg><i></i>OFR · Инженерный корпус</div><nav><a class=on data-p=home>Главная</a><a data-p=info>Информация</a><a data-p=projects>Проекты</a><a data-p=farms>Фермы<svg class=k viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 0-5 5v3H5v14h14V9h-2V6a5 5 0 0 0-5-5zm-3 8V6a3 3 0 0 1 6 0v3z"/></svg></a><a data-p=reviews>Отзывы</a><a data-p=team>Состав</a><a data-p=rules>Правила</a></nav><a class=b id=login>Войти</a></header><main>
+/* страницы */
+.pg{display:none}
+body.pv main>section{display:none}
+body.pv main>section.cur{display:block}
+/* подсветка меча: холодный голубой свет */
+#kn{--sg:#5fd0ff}
+.knsw .kns{filter:drop-shadow(0 0 6px var(--sg)) drop-shadow(0 0 16px #5fd0ff66) drop-shadow(3px 4px 3px #000b);animation:swp 2.8s ease-in-out infinite}
+@keyframes swp{50%{filter:drop-shadow(0 0 10px var(--sg)) drop-shadow(0 0 26px #9fe6ffaa) drop-shadow(3px 4px 3px #000b)}}
+.kncr{filter:drop-shadow(0 0 6px var(--sg))}
+.kncr .klt{animation:klt 2.8s ease-in-out infinite;transform-origin:82px 64px}
+@keyframes klt{50%{opacity:.55;transform:scale(1.15)}}
+.kncr .kspk{opacity:0;animation:kspk 3s ease-out infinite}
+@keyframes kspk{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx,6px),-70px)}}
+.knfl{background:radial-gradient(#fff,#7fdcff99 35%,transparent 70%)}
+/* галерея */
+.gg{columns:3 240px;column-gap:14px}
+.gp{position:relative;break-inside:avoid;margin:0 0 14px;background:var(--p);border:1px solid var(--l);overflow:hidden;transition:border-color .3s,transform .4s cubic-bezier(.22,1,.36,1)}
+.gp:hover{border-color:var(--R);transform:translateY(-4px)}
+.gp>img{display:block;width:100%;height:auto;min-height:80px;background:#1a1a1d;cursor:zoom-in}
+.gp figcaption{padding:10px 12px;font-size:13px}.gp figcaption span{display:block;margin-bottom:6px;overflow-wrap:anywhere}
+.gp figcaption small{display:flex;align-items:center;gap:6px;color:var(--m);font-size:11px}.gp figcaption .sa{width:20px;height:20px;margin:0}
+.gp .gdl{position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;opacity:0;transition:.2s;background:#000b}.gp:hover .gdl{opacity:1}
+@media(hover:none){.gp .gdl{opacity:1}}
+.gup{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.gup input[type=text]{flex:1 1 200px;width:auto}.gup input[type=file]{flex:1 1 220px;width:auto;padding:8px;font-size:13px}
+#lb{position:fixed;inset:0;z-index:380;display:grid;place-items:center;background:#000d;padding:4vh 4vw;cursor:zoom-out;animation:fd .25s}
+#lb img{max-width:100%;max-height:80vh;box-shadow:0 20px 70px #000;border:1px solid var(--r)}
+#lb p{margin:12px 0 0;text-align:center;font-size:14px}
+
+</style><canvas id=fx></canvas><canvas id=ck></canvas><div id=in><u class=ct1>ORDEN FLAMING ROSE // ENGINEERING CORPS</u><u class=ct2>X 000 · Y 128 · Z -000</u><u class=ct3>SYS.BOOT <s>▮▮▮▯</s></u><div class=tt><div class=lo><i></i></div><b>Orden Flaming Rose</b><span>Инженерный отдел</span><em class=pb></em></div></div><header><div class=lg><i></i>OFR · Инженерный корпус</div><nav><a class=on data-p=home>Главная</a><a data-p=info>Информация</a><a data-p=projects>Проекты</a><a data-p=farms>Фермы<svg class=k viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 0-5 5v3H5v14h14V9h-2V6a5 5 0 0 0-5-5zm-3 8V6a3 3 0 0 1 6 0v3z"/></svg></a><a data-p=gallery>Галерея</a><a data-p=team>Состав</a><a data-p=reviews>Отзывы</a><a data-p=suggest>Предложения</a><a data-p=rules>Правила</a></nav><a class=b id=login>Войти</a></header><main>
 <section class=p id=home><div class=h><small>Orden Flaming Rose</small><h1>Инженерный корпус</h1><p>Ресурсы, автоматизация и инфраструктура, на которых держится весь Орден.</p><a class=b data-go=info>Об отделе</a> <a class="b o" data-go=farms>Фермы</a></div>
+<div class=stb id=stb></div>
 <h2>Почему Инженерный корпус</h2><p class=s>Основа сильной команды — знания, порядок и общие цели.</p><div class="g g4">
 <div class=c><b class=n>01</b><h3>Автоматизация</h3><p>Фермы и механизмы для всего Ордена.</p></div>
 <div class=c><b class=n>02</b><h3>Ледяные дороги, склады и прочее</h3><p>Всё, что нужно Ордену под рукой.</p></div>
@@ -596,7 +626,9 @@ clip-path:inset(0 0 100% 0);scrollbar-width:thin;scrollbar-color:#8a6a38 transpa
 <div id=g2 hidden><p id=hi style=color:var(--R)></p><p id=rsn class=s style="margin:0 0 12px" hidden></p><input id=fg placeholder="Ник в Minecraft"><textarea id=fm placeholder="Хотел бы получить доступ к фермам.">Хотел бы получить доступ к фермам.</textarea><button class=b id=send>Отправить заявку</button></div>
 <div id=g3 hidden><h3 id=sth>Заявка отправлена</h3><p class=s id=stx>Статус: на рассмотрении. Когда её одобрят, решение появится здесь и придёт сообщением в Discord. После этого нажми кнопку ниже.</p><button class=b id=ok>Проверить доступ снова</button></div>
 <p class=nt>Доступ открывается после одобрения заявки.</p></div></section>
-<section class=p id=reviews><h2 class=ttl>Отзывы и предложения</h2><p class=s>Оцени сайт от 1 до 10 или предложи, что добавить. Нужен вход через Discord.</p><div class=stb id=stb></div><div class=ch id=rt><button class=on data-t=rv>Отзывы</button><button data-t=sg>Предложения</button></div><div id=rvb></div></section>
+<section class="p pg" id=reviews><h2 class=ttl>Отзывы</h2><p class=s>Оцени сайт по шкале от 1 до 10. Нужен вход через Discord.</p><div id=rvb></div></section>
+<section class="p pg" id=suggest><h2 class=ttl>Предложения</h2><p class=s>Что добавить или улучшить на сайте и в отделе? Предложение увидит руководство.</p><div id=sgb></div></section>
+<section class="p pg" id=gallery><h2 class=ttl>Галерея клана</h2><p class=s>Фото и скриншоты инженеров. Добавлять могут участники с ролью «Инженер».</p><div id=glb></div></section>
 <section class=p id=team><h2 class=ttl>Состав</h2><p class=s>Люди, которые держат корпус.</p><div class=g id=tm></div></section>
 <section class=p id=rules><h2 class=ttl>Регламент Инженерного Отдела</h2>
 <div class=nb><b>Важно:</b> В нашем отделе действуют все общие правила, прописанные в Discord-канале «OFR». Ниже приведены дополнительные инструкции, обязательные для исполнения всеми инженерами.</div>
@@ -612,7 +644,8 @@ clip-path:inset(0 0 100% 0);scrollbar-width:thin;scrollbar-color:#8a6a38 transpa
 <linearGradient id=kmDk x1=0 y1=0 x2=1 y2=0><stop offset=0 stop-color=#20242b /><stop offset=.45 stop-color=#5a626f /><stop offset=1 stop-color=#1a1d23 /></linearGradient>
 <linearGradient id=kmG x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color=#fff0a8 /><stop offset=.35 stop-color=#e2b23d /><stop offset=.7 stop-color=#a8741a /><stop offset=1 stop-color=#6b4509 /></linearGradient>
 <linearGradient id=kmR x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color=#c21e2f /><stop offset=.6 stop-color=#8a0f1c /><stop offset=1 stop-color=#4a0710 /></linearGradient>
-<linearGradient id=kmBl x1=0 y1=0 x2=1 y2=0><stop offset=0 stop-color=#6d7683 /><stop offset=.46 stop-color=#f6f9fc /><stop offset=.54 stop-color=#aab3c0 /><stop offset=1 stop-color=#4f5762 /></linearGradient>
+<linearGradient id=kmBl x1=0 y1=0 x2=1 y2=0><stop offset=0 stop-color=#5e7388 /><stop offset=.46 stop-color=#f2fbff /><stop offset=.54 stop-color=#a6bccc /><stop offset=1 stop-color=#44566a /></linearGradient>
+<radialGradient id=kmLt cx=.5 cy=.5 r=.5><stop offset=0 stop-color=#bfeaff stop-opacity=.85 /><stop offset=.5 stop-color=#5fd0ff stop-opacity=.3 /><stop offset=1 stop-color=#5fd0ff stop-opacity=0 /></radialGradient>
 <linearGradient id=kmLe x1=0 y1=0 x2=1 y2=0><stop offset=0 stop-color=#3a2214 /><stop offset=.5 stop-color=#7a4a2a /><stop offset=1 stop-color=#2e1a10 /></linearGradient>
 <radialGradient id=kmBoss cx=.35 cy=.3 r=.8><stop offset=0 stop-color=#fff3b0 /><stop offset=.4 stop-color=#d9a52f /><stop offset=1 stop-color=#6b4509 /></radialGradient>
 <radialGradient id=kmSh cx=.35 cy=.3 r=.95><stop offset=0 stop-color=#c42333 /><stop offset=.55 stop-color=#7c0e1a /><stop offset=1 stop-color=#3d050c /></radialGradient>
@@ -620,7 +653,7 @@ clip-path:inset(0 0 100% 0);scrollbar-width:thin;scrollbar-color:#8a6a38 transpa
 <linearGradient id=kmGl x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color=#fff stop-opacity=0 /><stop offset=.5 stop-color=#fff stop-opacity=.95 /><stop offset=1 stop-color=#fff stop-opacity=0 /></linearGradient>
 <symbol id=knEm viewBox="0 0 64 64"><path d="M32 3 56 11v21c0 15-10 25-24 30C18 57 8 47 8 32V11z" fill=#5a0a12 stroke=url(#knG) stroke-width=3 /><path d="M32 12c4 9 13 11 11 22-1 7-6 11-11 11s-10-4-11-11c-2-10 7-13 11-22z" fill=#ffae2b /><circle cx=32 cy=38 r=9 fill=#d1303d /><circle cx=32 cy=38 r=5.5 fill=none stroke=#5a0a12 stroke-width=1.7 /><circle cx=32 cy=38 r=2.2 fill=#5a0a12 /></symbol>
 </defs></svg>
-<div id=kn><div class=knb id=knb>Эй, путник! Нажми на меня, расскажу, как вступить в Орден. <u id=knx>отпустить</u></div><button class=knk id=knk type=button aria-label="Рыцарь Ордена: открыть анкету"></button><svg class=kncr viewBox="0 0 164 64" aria-hidden=true><ellipse cx=82 cy=64 rx=15 ry=5 fill=#05030a /><g fill=none stroke=#dfe9f5 stroke-linecap=round stroke-linejoin=round><path d="M82 64L70 46L74 30L62 14M70 46L52 40L40 24M74 30L88 22M82 64L96 44L92 26L104 10M96 44L116 38L128 22M92 26L80 12M82 64L60 58L38 56M82 64L106 58L130 55M62 14L58 4M104 10L110 2" stroke-width=1.2 opacity=.85 /><path d="M82 64L70 46M82 64L96 44" stroke=#fff stroke-width=2 opacity=.55 /></g></svg><button class=knsw id=knsw type=button aria-label="Вытащить меч и призвать рыцаря" title="Вытащи меч…"><svg class=kns viewBox="0 0 60 190"><path d="M24 58H36V190H24Z" fill=url(#kmBl) stroke=#2b2f38 stroke-width=1 /><path d="M30 64V160" stroke=#3a4150 stroke-width=2 opacity=.55 /><path d="M24.6 58V190M35.4 58V190" stroke=#fff stroke-width=.8 opacity=.55 /><rect class=kgl x=24 y=66 width=12 height=18 fill=url(#kmGl) /><path d="M22 56H38V62H22Z" fill=url(#kmDk) stroke=#1b1e24 stroke-width=1 /><path d="M5 54Q9 47 22 51H38Q51 47 55 54Q51 61 40 58H20Q9 61 5 54Z" fill=url(#kmG) stroke=#6b4509 stroke-width=1.4 /><path d="M12 52Q22 54 30 52" stroke=#fff7c4 stroke-width=1 fill=none opacity=.7 /><circle cx=9 cy=54 r=2 fill=#e0394a stroke=#6b4509 stroke-width=.6 /><circle cx=51 cy=54 r=2 fill=#e0394a stroke=#6b4509 stroke-width=.6 /><rect x=26.5 y=20 width=7 height=32 rx=2 fill=url(#kmLe) /><path d="M26.5 24l7 4M26.5 31l7 4M26.5 38l7 4M26.5 45l7 4" stroke=#150a05 stroke-width=1.4 /><path d="M24 50H36V54H24Z" fill=url(#kmG) stroke=#6b4509 stroke-width=1 /><circle cx=30 cy=13 r=8 fill=url(#kmBoss) stroke=#6b4509 stroke-width=1.4 /><circle cx=30 cy=13 r=3 fill=#c21e2f stroke=#4a0710 stroke-width=.8 /></svg></button>
+<div id=kn><div class=knb id=knb>Эй, путник! Нажми на меня, расскажу, как вступить в Орден. <u id=knx>отпустить</u></div><button class=knk id=knk type=button aria-label="Рыцарь Ордена: открыть анкету"></button><svg class=kncr viewBox="0 0 164 64" aria-hidden=true><ellipse class=klt cx=82 cy=62 rx=70 ry=22 fill=url(#kmLt) /><ellipse cx=82 cy=64 rx=15 ry=5 fill=#05030a /><g fill=none stroke=#e4f6ff stroke-linecap=round stroke-linejoin=round><path d="M82 64L70 46L74 30L62 14M70 46L52 40L40 24M74 30L88 22M82 64L96 44L92 26L104 10M96 44L116 38L128 22M92 26L80 12M82 64L60 58L38 56M82 64L106 58L130 55M62 14L58 4M104 10L110 2" stroke-width=1.2 opacity=.9 /><path d="M82 64L70 46M82 64L96 44" stroke=#fff stroke-width=2 opacity=.6 /></g><g fill=#d6f3ff><circle class=kspk cx=66 cy=58 r=1.6 style="--dx:-8px;animation-delay:.1s" /><circle class=kspk cx=78 cy=60 r=1.2 style="--dx:5px;animation-delay:.8s" /><circle class=kspk cx=90 cy=58 r=1.8 style="--dx:9px;animation-delay:1.4s" /><circle class=kspk cx=100 cy=60 r=1.3 style="--dx:-4px;animation-delay:2s" /><circle class=kspk cx=72 cy=56 r=1.1 style="--dx:3px;animation-delay:2.5s" /><circle class=kspk cx=84 cy=60 r=1.5 style="--dx:-10px;animation-delay:1.1s" /></g></svg><button class=knsw id=knsw type=button aria-label="Вытащить меч и призвать рыцаря" title="Вытащи меч…"><svg class=kns viewBox="0 0 60 190"><path d="M24 58H36V190H24Z" fill=url(#kmBl) stroke=#2b3340 stroke-width=1 /><path d="M30 64V160" stroke=#3a4a60 stroke-width=2 opacity=.55 /><path d="M24.6 58V190M35.4 58V190" stroke=#fff stroke-width=.8 opacity=.6 /><rect class=kgl x=24 y=66 width=12 height=18 fill=url(#kmGl) /><path d="M22 56H38V62H22Z" fill=url(#kmDk) stroke=#1b1e24 stroke-width=1 /><path d="M5 54Q9 47 22 51H38Q51 47 55 54Q51 61 40 58H20Q9 61 5 54Z" fill=url(#kmG) stroke=#6b4509 stroke-width=1.4 /><path d="M12 52Q22 54 30 52" stroke=#fff7c4 stroke-width=1 fill=none opacity=.7 /><circle cx=9 cy=54 r=2 fill=#35c8ff stroke=#6b4509 stroke-width=.6 /><circle cx=51 cy=54 r=2 fill=#35c8ff stroke=#6b4509 stroke-width=.6 /><rect x=26.5 y=20 width=7 height=32 rx=2 fill=url(#kmLe) /><path d="M26.5 24l7 4M26.5 31l7 4M26.5 38l7 4M26.5 45l7 4" stroke=#150a05 stroke-width=1.4 /><path d="M24 50H36V54H24Z" fill=url(#kmG) stroke=#6b4509 stroke-width=1 /><circle cx=30 cy=13 r=8 fill=url(#kmBoss) stroke=#6b4509 stroke-width=1.4 /><circle cx=30 cy=13 r=3 fill=#35c8ff stroke=#0a3a52 stroke-width=.8 /></svg></button>
 <i class=knfl id=knfl></i></div>
 <div id=ord hidden role=dialog aria-modal=true aria-labelledby=ordt><div class=ordb><s style="left:6%;--d:7s;--t:0s"></s><s style="left:15%;--d:9s;--t:2s"></s><s style="left:27%;--d:8s;--t:4s"></s><s style="left:38%;--d:10s;--t:1s"></s><s style="left:49%;--d:7.5s;--t:3s"></s><s style="left:58%;--d:9.5s;--t:5s"></s><s style="left:69%;--d:8.5s;--t:.5s"></s><s style="left:79%;--d:10s;--t:2.5s"></s><s style="left:88%;--d:7s;--t:4.5s"></s><s style="left:95%;--d:9s;--t:1.5s"></s></div>
 <div class=ordc><div class=ordk><div class=ordsay id=ordsay>Назови себя, путник, и стань частью Ордена!</div><div class=okn id=okn></div></div>
@@ -787,8 +820,7 @@ KN=`<svg class=kv2 viewBox="0 0 200 330" aria-hidden=true>
 <rect x=58 y=166 width=84 height=11 rx=3 fill=url(#kmLe) stroke=#1b1e24 /><rect x=92 y=165 width=16 height=13 rx=2 fill=url(#kmG) stroke=#6b4509 />
 <path d="M72 90h56l10 14q-38-8-76 0z" fill=url(#kmDk) stroke=#1b1e24 stroke-width=2 />
 <path d="M40 106l-12 42 20 8 12-42z" fill=url(#kmS) stroke=#1b1e24 stroke-width=2 stroke-linejoin=round />
-<g class=ksword><path d="M164 22h12v146h-12z" fill=url(#kmBl) stroke=#2b2f38 stroke-width=1.2 /><path d="M164 22L170 4L176 22z" fill=#eef2f8 stroke=#2b2f38 stroke-width=1.2 /><path d="M170 28V150" stroke=#3a4150 stroke-width=2 opacity=.6 /><path d="M148 172q4-8 16-6h12q12-2 16 6-4 8-16 6h-12q-12 2-16-6z" fill=url(#kmG) stroke=#6b4509 stroke-width=1.4 /><rect x=167 y=178 width=6 height=30 fill=url(#kmLe) /><circle cx=170 cy=213 r=6 fill=url(#kmBoss) stroke=#6b4509 stroke-width=1.2 />
-<path d="M144 104c14 2 30 16 34 40l-18 8c-4-14-12-24-22-30z" fill=url(#kmS) stroke=#1b1e24 stroke-width=2 stroke-linejoin=round /><path d="M158 150l24 2-4 36h-18z" fill=url(#kmS) stroke=#1b1e24 stroke-width=2 stroke-linejoin=round /><circle cx=170 cy=148 r=8 fill=url(#kmG) stroke=#6b4509 stroke-width=1.4 /><path d="M158 186h24v14q-12 8-24 0z" fill=url(#kmDk) stroke=#1b1e24 stroke-width=2 /></g>
+<g class=ksword><path d="M142 106C160 110 178 128 182 158L162 166C160 148 152 132 138 124Z" fill=url(#kmS) stroke=#1b1e24 stroke-width=2 stroke-linejoin=round /><path d="M159 164h24l-2 26h-20z" fill=url(#kmS) stroke=#1b1e24 stroke-width=2 stroke-linejoin=round /><circle cx=171 cy=162 r=8 fill=url(#kmG) stroke=#6b4509 stroke-width=1.4 /><path d="M164 24h12v144h-12z" fill=url(#kmBl) stroke=#2b3340 stroke-width=1.2 /><path d="M164 24L170 6L176 24z" fill=#f2fbff stroke=#2b3340 stroke-width=1.2 /><path d="M170 30V152" stroke=#3a4a60 stroke-width=2 opacity=.6 /><path d="M148 174q4-8 16-6h12q12-2 16 6-4 8-16 6h-12q-12 2-16-6z" fill=url(#kmG) stroke=#6b4509 stroke-width=1.4 /><rect x=167 y=180 width=6 height=30 fill=url(#kmLe) /><circle cx=170 cy=216 r=6 fill=url(#kmBoss) stroke=#6b4509 stroke-width=1.2 /><path d="M158 186h24v16q-12 9-24 0z" fill=url(#kmDk) stroke=#1b1e24 stroke-width=2 /><path d="M164 189v12M170 189v13M176 189v12" stroke=#000 stroke-width=1.2 opacity=.5 /><path d="M160 190h20" stroke=#fff stroke-width=1.4 opacity=.3 /></g>
 <path d="M26 110c-2-22 22-30 42-24l-4 32c-16 8-32 4-38-8z" fill=url(#kmS) stroke=url(#kmG) stroke-width=3.5 stroke-linejoin=round /><path d="M174 110c2-22-22-30-42-24l4 32c16 8 32 4 38-8z" fill=url(#kmS) stroke=url(#kmG) stroke-width=3.5 stroke-linejoin=round /><path d="M32 112q16 8 32 0M168 112q-16 8-32 0" fill=none stroke=#1b1e24 stroke-width=1.6 opacity=.7 />
 <g transform="rotate(-5 34 190)"><path d="M4 130H64V196C64 220 46 236 34 242C22 236 4 220 4 196Z" fill=url(#kmSh) stroke=url(#kmG) stroke-width=4.5 stroke-linejoin=round /><path d="M10 136H58V196C58 215 44 229 34 235C24 229 10 215 10 196Z" fill=none stroke=#000 stroke-opacity=.4 stroke-width=1.6 /><path d="M10 136H58V154H10z" fill=url(#kmG) opacity=.92 /><g fill=#8a0f1c><circle cx=20 cy=145 r=3.4 /><circle cx=34 cy=145 r=3.4 /><circle cx=48 cy=145 r=3.4 /></g><use href=#knEm x=14 y=160 width=40 height=40 /><path d="M24 206L34 216L44 206L34 226z" fill=url(#kmG) opacity=.9 /><path d="M4 130H64V196C64 220 46 236 34 242C22 236 4 220 4 196Z" fill=url(#kmShn) /><g fill=url(#kmBoss) stroke=#4a2a06 stroke-width=.7><circle cx=9 cy=135 r=2.4 /><circle cx=59 cy=135 r=2.4 /><circle cx=8 cy=176 r=2.4 /><circle cx=60 cy=176 r=2.4 /><circle cx=17 cy=212 r=2.4 /><circle cx=51 cy=212 r=2.4 /><circle cx=34 cy=238 r=2.4 /></g><path d="M16 206l9-8M44 172l8 6M20 156l5 3M40 220l6-5" stroke=#fff stroke-width=1 opacity=.3 stroke-linecap=round /></g>
 <g class=khead><g class=kplume><path d="M100 14C84-8 118-22 150 0 130 0 118 10 110 28z" fill=url(#kmR) stroke=#2a0309 stroke-width=1.2 /><path d="M102 16C94 2 114-4 132 4 118 6 110 12 106 24z" fill=#ff8a7a opacity=.4 /></g>
@@ -800,20 +832,32 @@ KN=`<svg class=kv2 viewBox="0 0 200 330" aria-hidden=true>
 kk.innerHTML=KN;
 $('okn').innerHTML=KN;
 let out=0,open=0,aut=0;
-const tone=a=>{try{if(!ac||mu)return;const t=ac.currentTime;a.forEach(([f,d,v,ty])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty||'triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(v,t+d+.005);g.gain.exponentialRampToValueAtTime(.0001,t+d+.5);o.connect(g);g.connect(ac.destination);o.start(t+d);o.stop(t+d+.55)})}catch(e){}},
-dismiss=()=>{if(!out)return;out=0;clearTimeout(aut);kn.classList.remove('out');tone([[520,0,.07]])},
+const A=()=>{if(!ac||mu)return null;try{if(ac.state=='suspended')ac.resume()}catch(e){}return ac},
+nz=(c,d)=>{const b=c.createBuffer(1,c.sampleRate*d|0,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;return b},
+ev=(c,t,a,d,v)=>{const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d);return g},
+nb=(c,t,d,f0,f1,q,v,ty)=>{const s=c.createBufferSource(),f=c.createBiquadFilter(),g=ev(c,t,Math.min(.03,d/3),d,v);s.buffer=nz(c,d+.1);f.type=ty||'bandpass';f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);s.connect(f);f.connect(g);g.connect(c.destination);s.start(t)},
+ob=(c,t,fr,d,v,ty,f1)=>{const o=c.createOscillator(),g=ev(c,t,.01,d,v);o.type=ty||'sine';o.frequency.setValueAtTime(fr,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05)},
+sfx={
+shing(){const c=A();if(!c)return;const t=c.currentTime;nb(c,t,.5,1800,8000,8,.25);[3136,4699,6272].forEach((f,i)=>ob(c,t+.1,f,1-i*.25,.05));ob(c,t,220,.08,.06,'triangle')},
+sheath(){const c=A();if(!c)return;const t=c.currentTime;nb(c,t,.32,7000,1600,6,.2);ob(c,t+.3,180,.12,.12,'square',90)},
+clank(){const c=A();if(!c)return;const t=c.currentTime;ob(c,t,110,.35,.3,'sine',45);[0,.11,.2,.34].forEach((d,i)=>{nb(c,t+d,.09,2600+i*500,1200,5,.16);ob(c,t+d,420+i*90,.14,.05,'square')});ob(c,t+.45,70,.4,.28,'sine',38)},
+paper(r){const c=A();if(!c)return;const t=c.currentTime,d=r?.35:.75;nb(c,t,d,r?1200:600,r?500:2600,.8,.14);for(let i=0;i<(r?3:7);i++)nb(c,t+i*d/7+.02,.03,3000,5000,2,.09,'highpass')},
+stamp(){const c=A();if(!c)return;const t=c.currentTime;ob(c,t,140,.22,.34,'sine',48);nb(c,t,.07,900,300,1.2,.2,'lowpass')},
+tick(on){const c=A();if(!c)return;const t=c.currentTime;ob(c,t,on?880:520,.14,.07,'triangle',on?1320:380);nb(c,t,.03,4000,6000,3,.06,'highpass')}
+},
+dismiss=()=>{if(!out)return;out=0;clearTimeout(aut);kn.classList.remove('out');sfx.sheath()},
 call=()=>{if(out)return;out=1;kn.classList.add('out');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');
- tone([[1400,0,.09],[2100,.05,.07],[660,.3,.1,'sawtooth'],[880,.42,.08]]);clearTimeout(aut);
+ sfx.shing();setTimeout(sfx.clank,450);clearTimeout(aut);
  aut=setTimeout(function w(){if(kn.matches(':hover')||open){aut=setTimeout(w,5e3);return}dismiss()},40e3)},
-openOrd=()=>{if(open)return;open=1;od.hidden=false;void od.offsetWidth;od.classList.add('on');document.body.style.overflow='hidden';ox.focus({preventScroll:true});tone([[330,0,.08,'sawtooth'],[660,.1,.06]])},
-closeOrd=()=>{if(!open)return;open=0;od.classList.remove('on');setTimeout(()=>{if(!open)od.hidden=true},350);document.body.style.overflow=''};
+openOrd=()=>{if(open)return;open=1;od.hidden=false;void od.offsetWidth;od.classList.add('on');document.body.style.overflow='hidden';ox.focus({preventScroll:true});sfx.paper();setTimeout(sfx.stamp,700)},
+closeOrd=()=>{if(!open)return;open=0;sfx.paper(1);od.classList.remove('on');setTimeout(()=>{if(!open)od.hidden=true},350);document.body.style.overflow=''};
 sw.onclick=call;kk.onclick=openOrd;$('knx').onclick=dismiss;ox.onclick=closeOrd;od.querySelector('.ordb').onclick=closeOrd;
 od.addEventListener('click',e=>{if(e.target==od)closeOrd()});addEventListener('keydown',e=>{if(e.key=='Escape')closeOrd()});
 addEventListener('ofr-knight',call);
 {const L=od.querySelectorAll('.ordl li'),pg=$('ordpg'),pf=$('ordpf'),say=$('ordsay'),ph=['Отлично, путник!','Так держать!','Орден ценит честность.','Ещё немного!','Достойный ответ!'];
-L.forEach(li=>li.onclick=()=>{li.classList.toggle('dn');const n=od.querySelectorAll('.ordl li.dn').length;pg.textContent=n+' / '+L.length;pf.style.width=n/L.length*100+'%';say.textContent=n==L.length?'Все пункты готовы. Ступай в Discord!':n?ph[n%ph.length]:'Назови себя, путник, и стань частью Ордена!'})}
+L.forEach(li=>li.onclick=()=>{li.classList.toggle('dn');sfx.tick(li.classList.contains('dn'));const n=od.querySelectorAll('.ordl li.dn').length;pg.textContent=n+' / '+L.length;pf.style.width=n/L.length*100+'%';say.textContent=n==L.length?'Все пункты готовы. Ступай в Discord!':n?ph[n%ph.length]:'Назови себя, путник, и стань частью Ордена!'})}
 $('ordcp').onclick=()=>{const t=[...od.querySelectorAll('.ordl li')].map(li=>li.querySelector('i').textContent+' '+li.querySelector('span').textContent.trim()).join('\n'),
-done=()=>toast('Анкета скопирована'),old=()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){toast('Не удалось скопировать')}a.remove()};
+done=()=>{sfx.stamp();toast('Анкета скопирована')},old=()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){toast('Не удалось скопировать')}a.remove()};
 if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done,old);else old()}}
 // проекты (публичный список)
 {const PS={active:'В работе',paused:'На паузе',done:'Завершён'},ord={active:0,paused:1,done:2},
@@ -821,7 +865,7 @@ draw=P=>{const el=$('pj');if(!P.length){el.innerHTML='<p class=s>Пока нет
 el.innerHTML=[...P].sort((a,b)=>(ord[a.s]??3)-(ord[b.s]??3)).map(p=>`<div class="c pjc ${p.s}"><div class=pjt><h3>${esc(p.n)}</h3><span class="tag ${p.s=='done'?'ok':p.s=='paused'?'wr':''}">${PS[p.s]||''}</span></div>${p.o?`<p class=po>Ответственный: <b>${esc(p.o)}</b></p>`:''}${p.d?`<p class=pd>${esc(p.d)}</p>`:''}<div class=pbar><i style="width:${Math.max(0,Math.min(100,+p.p||0))}%"></i></div><div class=pm><b>${+p.p||0}%</b><span>${p.t?'обновлён '+ago(p.t):''}</span></div></div>`).join('')};
 fetch(API+'/projects').then(r=>r.ok?r.json():Promise.reject()).then(draw).catch(()=>{$('pj').innerHTML='<p class=s>Не удалось загрузить проекты.</p>'})}
 gs();if(s.a)ld();
-const sp=()=>{let c='home';q('nav a[data-p]').forEach(a=>{if($(a.dataset.p).getBoundingClientRect().top<=innerHeight*.35)c=a.dataset.p});
+const sp=()=>{if(document.body.classList.contains('pv'))return;let c='home';q('nav a[data-p]').forEach(a=>{if($(a.dataset.p).getBoundingClientRect().top<=innerHeight*.35)c=a.dataset.p});
 if(innerHeight+scrollY>=document.body.scrollHeight-4)c='rules';
 q('nav a[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p==c))};
 const HD=document.querySelector('header'),hp=()=>{const h=HD.offsetHeight;document.body.style.paddingTop=h+'px';document.documentElement.style.scrollPaddingTop=h+'px'};
@@ -992,32 +1036,52 @@ for(let i=0;i<45;i++)P.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()
 (function f(){x.clearRect(0,0,w,h);P.map(p=>{p.y-=p.v;if(p.y<-5){p.y=h+5;p.x=Math.random()*w}
 x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=p.d?`rgba(209,48,61,${p.a})`:`rgba(200,200,210,${p.a*.6})`;x.fill()});requestAnimationFrame(f)})()})()
 
-;// статистика + отзывы + предложения
+;// страницы, статистика, отзывы, предложения, галерея
 {const tk=()=>{try{return sessionStorage.tk||''}catch(e){return''}},
 rid=()=>'g'+Math.random().toString(36).slice(2,12),
 cid=(()=>{try{return localStorage.cid||(localStorage.cid=rid())}catch(e){return rid()}})(),
 J=(u,b)=>fetch(API+u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:tk(),...b})}).then(r=>r.json().then(d=>r.ok?d:Promise.reject(d.error||'Ошибка'))),
-G=u=>fetch(API+u).then(r=>r.json());
-let ME=null,RV=[],SG=[],tab='rv',rate=0,hit=1;try{hit=sessionStorage.vh?0:1}catch(e){}
-const st=d=>{$('stb').innerHTML=`<span>👁 <b>${d.views}</b> просмотров</span><span>● <b>${d.online}</b> сейчас на сайте</span><span>Вошли через Discord: <b>${d.nu}</b></span><span class=sav>${d.users.map(u=>`<img class=sa src="${esc(u.a||SH)}" title="${esc(u.n)}" alt="">`).join('')}${d.nu>d.users.length?'<i>+'+(d.nu-d.users.length)+'</i>':''}</span>`;
+G=u=>fetch(API+u).then(r=>r.json()),
+er=x=>toast(typeof x=='string'?x:'Ошибка'),B=document.body,PG=['reviews','suggest','gallery'];
+let ME=null,RV=[],SG=[],GL=[],ENG=null,rate=0,hit=1;try{hit=sessionStorage.vh?0:1}catch(e){}
+const show=n=>{B.classList.add('pv');PG.forEach(x=>$(x).classList.toggle('cur',x==n));q('nav a[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p==n));scrollTo(0,0);if(n=='gallery')loadG()},
+leave=()=>{B.classList.remove('pv');PG.forEach(x=>$(x).classList.remove('cur'))},
+route=()=>{const h=location.hash.slice(1);if(PG.includes(h))show(h);else if(B.classList.contains('pv'))leave()},
+mine=e=>ME&&(ME.id==e.id||ME.adm),
+st=d=>{$('stb').innerHTML=`<span>👁 <b>${d.views}</b> просмотров</span><span>● <b>${d.online}</b> сейчас на сайте</span><span>Вошли через Discord: <b>${d.nu}</b></span><span class=sav>${d.users.map(u=>`<img class=sa src="${esc(u.a||SH)}" title="${esc(u.n)}" alt="">`).join('')}${d.nu>d.users.length?'<i>+'+(d.nu-d.users.length)+'</i>':''}</span>`;
  $('stf').innerHTML=`👁 ${d.views} · онлайн ${d.online} (вошли: ${d.nu})`},
-card=(e,k)=>`<div class="c rc"><div class=rh><img class=sa src="${esc(e.a||SH)}" alt=""><div><h3>${esc(e.n)}</h3><small>${ago(e.ts)}</small></div>${k=='rv'?`<b class=rs>${e.r}<small>/10</small></b>`:''}</div><p>${esc(e.t)}</p>${ME&&(ME.id==e.id||ME.adm)?`<button class="b o rdl" data-k=${k} data-i="${esc(e.i)}">Удалить</button>`:''}</div>`,
-rd=()=>{const rv=tab=='rv',L=rv?RV:SG,m=ME&&RV.find(x=>x.id==ME.id),avg=RV.length?(RV.reduce((a,x)=>a+x.r,0)/RV.length).toFixed(1):'—';
+card=(e,k)=>`<div class="c rc"><div class=rh><img class=sa src="${esc(e.a||SH)}" alt=""><div><h3>${esc(e.n)}</h3><small>${ago(e.ts)}</small></div>${k=='rv'?`<b class=rs>${e.r}<small>/10</small></b>`:''}</div><p>${esc(e.t)}</p>${mine(e)?`<button class="b o rdl" data-k=${k} data-i="${esc(e.i)}">Удалить</button>`:''}</div>`,
+login=w=>`<div class="gt c rf"><p class=s>Чтобы ${w}, войди через Discord.</p><button class=b data-login>Войти через Discord</button></div>`,
+draw=k=>{const rv=k=='rv',L=rv?RV:SG,m=rv&&ME&&RV.find(x=>x.id==ME.id),avg=RV.length?(RV.reduce((a,x)=>a+x.r,0)/RV.length).toFixed(1):'—';
  if(m&&!rate)rate=m.r;
- $('rvb').innerHTML=(rv?`<p class=s>Средняя оценка: <b class=rs>${avg}</b> · отзывов: ${RV.length}</p>`:'')+
- (tk()&&ME?`<div class="gt c rf">${rv?'<div class=rate>'+Array.from({length:10},(_,i)=>`<button type=button data-r=${i+1} class="${rate==i+1?'on':''}">${i+1}</button>`).join('')+'</div>':''}<textarea id=rtx maxlength=${rv?600:800} placeholder="${rv?'Что думаешь о сайте?':'Что добавить или улучшить?'}">${rv&&m?esc(m.t):''}</textarea><button class=b id=rsd>${rv?(m?'Обновить отзыв':'Опубликовать отзыв'):'Отправить предложение'}</button></div>`
- :`<div class="gt c rf"><p class=s>Чтобы оставить ${rv?'отзыв':'предложение'}, войди через Discord.</p><button class=b id=rlg>Войти через Discord</button></div>`)+
- `<div class=g>${L.length?L.map(e=>card(e,tab)).join(''):'<p class=s>Пока пусто, будь первым.</p>'}</div>`},
+ $(rv?'rvb':'sgb').innerHTML=(rv?`<p class=s>Средняя оценка: <b class=rs>${avg}</b> · отзывов: ${RV.length}</p>`:'')+
+ (tk()&&ME?`<div class="gt c rf">${rv?'<div class=rate>'+Array.from({length:10},(_,i)=>`<button type=button data-r=${i+1} class="${rate==i+1?'on':''}">${i+1}</button>`).join('')+'</div>':''}<textarea id=${k}tx maxlength=${rv?600:800} placeholder="${rv?'Что думаешь о сайте?':'Что добавить или улучшить?'}">${rv&&m?esc(m.t):''}</textarea><button class=b data-send=${k}>${rv?(m?'Обновить отзыв':'Опубликовать отзыв'):'Отправить предложение'}</button></div>`:login(rv?'оставить отзыв':'отправить предложение'))+
+ `<div class=g>${L.length?L.map(e=>card(e,k)).join(''):'<p class=s>Пока пусто, будь первым.</p>'}</div>`},
+drawG=()=>{const up=!tk()?login('добавлять фото (нужна роль «Инженер»)'):(!ME||ENG===null)?'':ENG?`<div class="gt c rf"><p class=s>Добавь фото в галерею клана</p><div class=gup><input id=gfl type=file accept="image/*"><input id=gcp type=text maxlength=100 placeholder="Подпись (необязательно)"><button class=b data-gup>Добавить фото</button></div></div>`:`<div class="gt c rf"><p class=s>Добавлять фото могут только участники с ролью «Инженер».</p></div>`;
+ $('glb').innerHTML=up+(GL.length?`<div class=gg>${GL.map(p=>`<figure class=gp data-c="${esc(p.c||'')}"><img loading=lazy src="${API}/photo?i=${esc(p.i)}" alt="${esc(p.c||'Фото')}"><figcaption>${p.c?`<span>${esc(p.c)}</span>`:''}<small><img class=sa src="${esc(p.a||SH)}" alt="">${esc(p.n)} · ${ago(p.ts)}</small></figcaption>${mine(p)?`<button class="b o gdl" data-i="${esc(p.i)}">Удалить</button>`:''}</figure>`).join('')}</div>`:'<p class=s>Пока нет фото.</p>')},
+loadG=()=>{G('/gallery').then(l=>{GL=l;drawG()}).catch(()=>{$('glb').innerHTML='<p class=s>Не удалось загрузить галерею.</p>'});
+ if(tk()&&ENG===null)J('/geng',{}).then(d=>{ENG=!!d.eng;drawG()}).catch(()=>{})},
+shrink=(f,qf)=>new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej('Не удалось обработать фото'),'image/jpeg',qf)};im.onerror=()=>rej('Это не картинка');im.src=u}),
+b64=bl=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.readAsDataURL(bl)}),
+lb=f=>{const d=document.createElement('div');d.id='lb';d.innerHTML=`<div><img src="${esc(f.querySelector('img').src)}" alt=""><p>${esc(f.dataset.c||'')}</p></div>`;d.onclick=()=>d.remove();B.appendChild(d)},
 ping=()=>{if(document.hidden)return;fetch(API+'/ping',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cid,token:tk()||undefined,hit})}).then(r=>r.json()).then(d=>{if(d.views==null)return;
- if(hit){hit=0;try{sessionStorage.vh=1}catch(e){}}const o=ME&&ME.id;ME=d.me;st(d);if((ME&&ME.id)!=o)rd()}).catch(()=>{})};
-$('reviews').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.t){tab=b.dataset.t;q('#rt button').forEach(x=>x.classList.toggle('on',x==b));return rd()}
+ if(hit){hit=0;try{sessionStorage.vh=1}catch(e){}}const o=ME&&ME.id;ME=d.me;st(d);if((ME&&ME.id)!=o){draw('rv');draw('sg');drawG();if(ME&&ENG===null&&$('gallery').classList.contains('cur'))loadG()}}).catch(()=>{})};
+q('nav a[data-p]').forEach(a=>{const p=a.dataset.p;a.onclick=PG.includes(p)?()=>{location.hash=p}:()=>{if(B.classList.contains('pv')){history.pushState(0,'',location.pathname);leave();setTimeout(()=>go(p),40)}else go(p)}});
+addEventListener('hashchange',route);
+addEventListener('keydown',e=>{if(e.key=='Escape'){const l=$('lb');if(l)l.remove()}});
+document.addEventListener('click',async e=>{const b=e.target.closest('button,.gp>img');if(!b||!b.closest('#reviews,#suggest,#gallery'))return;
+ if(b.tagName=='IMG')return lb(b.closest('.gp'));
  if(b.dataset.r){rate=+b.dataset.r;q('.rate button').forEach(x=>x.classList.toggle('on',x==b));return}
- if(b.id=='rlg')return au();
- if(b.id=='rsd'){if(tab=='rv'&&!rate)return toast('Выбери оценку от 1 до 10');b.disabled=1;
-  try{const d=await J(tab=='rv'?'/review':'/suggest',{text:$('rtx').value,rating:rate});if(tab=='rv')RV=d.list;else SG=d.list;toast(tab=='rv'?'Отзыв опубликован':'Предложение отправлено');rd()}catch(x){toast(typeof x=='string'?x:'Ошибка');b.disabled=0}}
- if(b.classList.contains('rdl')&&confirm('Удалить?')){try{const d=await J('/del',{k:b.dataset.k,i:b.dataset.i});if(b.dataset.k=='rv')RV=d.list;else SG=d.list;rd()}catch(x){toast(typeof x=='string'?x:'Ошибка')}}};
-Promise.all([G('/reviews'),G('/suggestions')]).then(([a,b])=>{RV=a;SG=b;rd()}).catch(()=>{$('rvb').innerHTML='<p class=s>Не удалось загрузить отзывы.</p>'});
+ if(b.dataset.login!=null)return au();
+ if(b.dataset.send){const k=b.dataset.send,rv=k=='rv';if(rv&&!rate)return toast('Выбери оценку от 1 до 10');b.disabled=1;
+  try{const d=await J(rv?'/review':'/suggest',{text:$(k+'tx').value,rating:rate});if(rv)RV=d.list;else SG=d.list;toast(rv?'Отзыв опубликован':'Предложение отправлено');draw(k)}catch(x){er(x);b.disabled=0}return}
+ if(b.classList.contains('rdl')){if(!confirm('Удалить?'))return;try{const d=await J('/del',{k:b.dataset.k,i:b.dataset.i});if(b.dataset.k=='rv')RV=d.list;else SG=d.list;draw(b.dataset.k)}catch(x){er(x)}return}
+ if(b.dataset.gup!=null){const f=$('gfl').files[0];if(!f)return toast('Выбери фото');b.disabled=1;b.textContent='Загружаю…';
+  try{let bl=await shrink(f,.82);if(bl.size>85e4)bl=await shrink(f,.6);if(bl.size>85e4)throw'Фото слишком большое';
+   const d=await J('/gadd',{img:await b64(bl),cap:$('gcp').value});GL=d.list;toast('Фото добавлено');drawG()}catch(x){er(x);b.disabled=0;b.textContent='Добавить фото'}return}
+ if(b.classList.contains('gdl')){if(!confirm('Удалить фото?'))return;try{const d=await J('/gdel',{i:b.dataset.i});GL=d.list;drawG()}catch(x){er(x)}}});
+Promise.all([G('/reviews'),G('/suggestions')]).then(([a,b])=>{RV=a;SG=b;draw('rv');draw('sg')}).catch(()=>{$('rvb').innerHTML=$('sgb').innerHTML='<p class=s>Не удалось загрузить.</p>'});
 ping();setInterval(ping,12e4);document.addEventListener('visibilitychange',ping);
-let n=0;const w=setInterval(()=>{if(ME||++n>8)return clearInterval(w);if(tk())ping()},1500)}
+let n=0;const w=setInterval(()=>{if(ME||++n>8)return clearInterval(w);if(tk())ping()},1500);
+route()}
 </script>
