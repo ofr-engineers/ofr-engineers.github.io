@@ -11,7 +11,7 @@ toast=m=>{let t=$('ts');if(!t){t=document.createElement('div');t.id='ts';documen
 er=x=>toast(typeof x=='string'?x:'Ошибка'),
 J=(u,b)=>fetch(API+u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:tk(),...b})}).then(r=>r.json().then(d=>r.ok?d:Promise.reject(d.error||'Ошибка'))),
 G=u=>fetch(API+u).then(r=>r.json()),
-au=()=>{try{sessionStorage.ret=location.pathname+location.search}catch(e){}location='https://discord.com/oauth2/authorize?client_id='+CID+'&redirect_uri='+encodeURIComponent(new URL('./',location.href).href)+'&response_type=code&scope=identify%20guilds.members.read'},
+au=()=>{try{sessionStorage.ret=location.pathname+location.search}catch(e){}location='https://discord.com/oauth2/authorize?client_id='+CID+'&redirect_uri='+encodeURIComponent(location.origin+'/')+'&response_type=code&scope=identify%20guilds.members.read'},
 mine=e=>ME&&(ME.id==e.id||ME.adm),
 hooks=[];
 let ME=null,hit=1,ses=1;try{ses=sessionStorage.ses?0:1}catch(e){}
