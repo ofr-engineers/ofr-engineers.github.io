@@ -14,7 +14,7 @@ G=u=>fetch(API+u).then(r=>r.json()),
 au=()=>{try{sessionStorage.ret=location.pathname+location.search}catch(e){}location='https://discord.com/oauth2/authorize?client_id='+CID+'&redirect_uri='+encodeURIComponent(new URL('./',location.href).href)+'&response_type=code&scope=identify%20guilds.members.read'},
 mine=e=>ME&&(ME.id==e.id||ME.adm),
 hooks=[];
-let ME=null,hit=1;try{hit=sessionStorage.vh?0:1}catch(e){}
+let ME=null,hit=1,ses=1;try{ses=sessionStorage.ses?0:1}catch(e){}
 // ---------- оболочка подстраниц ----------
 if(PGN){
  const HD=document.querySelector('header'),hp=()=>{document.body.style.paddingTop=HD.offsetHeight+'px'};new ResizeObserver(hp).observe(HD);hp();
@@ -33,8 +33,8 @@ if(PGN){
 const st=d=>{const b=$('stb');if(b)b.innerHTML=`<span>👁 <b>${d.views}</b> просмотров</span><span>● <b>${d.online}</b> сейчас на сайте</span><span>Вошли через Discord: <b>${d.nu}</b></span><span class=sav>${d.users.map(u=>`<img class=sa src="${esc(u.a||SH)}" title="${esc(u.n)}" alt="">`).join('')}${d.nu>d.users.length?'<i>+'+(d.nu-d.users.length)+'</i>':''}</span>`;
  const f=$('stf');if(f)f.innerHTML=`👁 ${d.views} · онлайн ${d.online} (вошли: ${d.nu})`},
 cid=(()=>{const r=()=>'g'+Math.random().toString(36).slice(2,12);try{return localStorage.cid||(localStorage.cid=r())}catch(e){return r()}})(),
-ping=()=>{if(document.hidden)return;fetch(API+'/ping',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cid,token:tk()||undefined,hit})}).then(r=>r.json()).then(d=>{if(d.views==null)return;
- if(hit){hit=0;try{sessionStorage.vh=1}catch(e){}}const o=ME&&ME.id;ME=d.me;st(d);if((ME&&ME.id)!=o)hooks.forEach(f=>f())}).catch(()=>{})};
+ping=()=>{if(document.hidden)return;fetch(API+'/ping',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cid,token:tk()||undefined,hit,ses,page:PGN||'home'})}).then(r=>r.json()).then(d=>{if(d.views==null)return;
+ if(hit){hit=0;ses=0;try{sessionStorage.ses='1'}catch(e){}}const o=ME&&ME.id;ME=d.me;st(d);if((ME&&ME.id)!=o)hooks.forEach(f=>f())}).catch(()=>{})};
 // ---------- отзывы и предложения ----------
 const up=i=>`style="--d:${Math.min(i*.05,.5)}s"`,
 login=w=>`<div class="gt c rf up"><p class=s>Чтобы ${w}, войди через Discord.</p><button class=b data-login>Войти через Discord</button></div>`;
