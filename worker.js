@@ -52,7 +52,7 @@ FM=[['Фермы вне базы','',[
 ['Ферма тростника',4982,94,-7540,'','Работает / требует улучшения'],
 ['Ферма тыкв',4981,94,-7545,'','Работает']]]],
 
-CORS={'Access-Control-Allow-Origin':ORIGIN,'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type, Authorization','Vary':'Origin','Content-Type':'application/json','Cache-Control':'no-store'},
+CORS={'Access-Control-Allow-Origin':ORIGIN,'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type, Authorization','Vary':'Origin','Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'},
 json=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:CORS}),
 
 dc=async(env,path,method='GET',body)=>{
@@ -75,7 +75,7 @@ async function buildRoster(env){
   const u=x.user;let r=null,p=null;
   for(const[id,n,name]of RANKS)if(x.roles.includes(id))r=[n,name];
   for(const[id,q]of POS)if(x.roles.includes(id)&&(p===null||q<p))p=q;
-  m[u.username.toLowerCase()]={id:u.id,n:x.nick||u.global_name||u.username,
+  m[u.username.toLowerCase()]={id:u.id,n:x.nick||u.global_name||u.username,j:x.joined_at?Date.parse(x.joined_at):0,
    a:x.avatar?`https://cdn.discordapp.com/guilds/${GID}/users/${u.id}/avatars/${x.avatar}.png?size=64`
     :u.avatar?`https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=64`:'',r,p}}
  const d={m,t:Date.now()};
@@ -96,9 +96,10 @@ async function farmsData(env){const S=await farmGroups(env);return S.G.map(([g,n
 async function farms(req,env){
  const h=req.headers.get('Authorization')||'';
  if(!h.startsWith('Bearer '))return json({error:'auth'},401);
- const ur=await fetch('https://discord.com/api/users/@me',{headers:{Authorization:h}});
- if(!ur.ok)return json({error:'auth'},401);
- const{id}=await ur.json();
+
+ const u0=await tokUser(h.slice(7));
+ if(!u0)return json({error:'auth'},401);
+ const id=u0.id;
  if(ALLOW.includes(id)||await env.KV.get('ok:'+id))return json(await farmsData(env));
  const r=await fetch(`https://discord.com/api/users/@me/guilds/${GID}/member`,{headers:{Authorization:h}});
  if(r.ok){const{roles=[]}=await r.json();if(ENG.some(x=>roles.includes(x)))return json(await farmsData(env))}
@@ -108,19 +109,20 @@ async function farms(req,env){
 async function status(req,env){
  const h=req.headers.get('Authorization')||'';
  if(!h.startsWith('Bearer '))return json({error:'auth'},401);
- const ur=await fetch('https://discord.com/api/users/@me',{headers:{Authorization:h}});
- if(!ur.ok)return json({error:'auth'},401);
- const{id}=await ur.json();
+
+ const u0=await tokUser(h.slice(7));
+ if(!u0)return json({error:'auth'},401);
+ const id=u0.id;
  return json({status:await env.KV.get('st:'+id),reason:await env.KV.get('rs:'+id)||''})}
 
 // /apply: заявка с кнопками
 async function apply(req,env){
  let b;try{b=await req.json()}catch{return json({error:'Неверный запрос'},400)}
- const mc=String(b.mc||'').trim().slice(0,32),about=String(b.about||'').trim().slice(0,800);
+ const mc=String(b.mc||'').replace(/[<>]/g,'').trim().slice(0,32),about=String(b.about||'').replace(/[<>]/g,'').trim().slice(0,800);
  if(!b.token||!mc)return json({error:'Заполни ник в Minecraft'},400);
- const ur=await fetch('https://discord.com/api/users/@me',{headers:{Authorization:'Bearer '+b.token}});
- if(!ur.ok)return json({error:'Сессия Discord истекла. Войди заново.'},401);
- const u=await ur.json(),
+ const u=await tokUser(b.token);
+ if(!u)return json({error:'Сессия Discord истекла. Войди заново.'},401);
+ const
  embed={title:'Новая заявка в Инженерный корпус',color:0xa3121f,fields:[
   {name:'Discord',value:`<@${u.id}> (${u.username})`,inline:true},
   {name:'Ник в Minecraft',value:mc,inline:true},
@@ -169,7 +171,7 @@ async function verify(req,env,body){
 // ===== Редактор ферм в Discord: команда /сайт (только APPLY_TO) =====
 const AID='1569455476557750357',
 STAT=['Работает','Не работает','Временно не работает','Перестройка','Строится','Временная','Работает / требует улучшения','Работает / Строится'],
-CMD=[{name:'сайт',type:1,description:'Редактор ферм на сайте: статусы, добавление, удаление'},{name:'проект',type:1,description:'Доска проектов на сайте'},{name:'просмотры',type:1,description:'Статистика сайта: просмотры, посетители, кто вошёл'}],
+CMD=[{name:'сайт',type:1,description:'Редактор ферм на сайте: статусы, добавление, удаление'},{name:'проект',type:1,description:'Доска проектов на сайте'},{name:'просмотры',type:1,description:'Статистика сайта: просмотры, посетители, кто вошёл'},{name:'бэкап',type:1,description:'Скачать резервную копию данных сайта'}],
 clean=s=>String(s||'').replace(/[<>&"'`]/g,'').trim(),
 lv=S=>{const rows=[];
  S.G.forEach(([g,n,arr],gi)=>{for(let k=0;k<arr.length;k+=25){if(rows.length>=4)break;
@@ -208,6 +210,7 @@ async function adminUI(i,env){
   if(S.G.some(g=>g[2].some(e=>e.f[0]==name)))return err('Ферма с таким названием уже есть.');
   await put('fa',[...S.a,{g:gi,f:[name,nums[0],nums[1],nums[2],ar,st]}]);
   await put('ft',{...S.ft,[name]:Date.now()});
+  await notify(env,fEmb('🆕',name,[name,nums[0],nums[1],nums[2]],`Добавлена в «${FM[gi][0]}». Статус: **${st}**`,0x3fbf7a));
   return{type:7,data:{content:`✅ Добавлена **${name}** (${nums.slice(0,3).join(' ')}) в «${FM[gi][0]}». Сайт обновится в течение минуты.`,components:[back]}}}
  // --- выбор фермы из списка ---
  if(act=='sf'){const[g,f]=String(i.data.values&&i.data.values[0]).split('.').map(Number);
@@ -223,10 +226,11 @@ async function adminUI(i,env){
   if(E.src=='a')await put('fa',S.a.filter(x=>!(x.g==gi&&x.f[0]==name)));else await put('fd',[...S.d,name]);
   await put('fs',o);
   {const t2={...S.ft};delete t2[name];await put('ft',t2)}
+  await notify(env,fEmb('🗑',name,E.f,'Ферма удалена с сайта.',0x8e8e96));
   return{type:7,data:{content:`🗑 **${name}** удалена с сайта.`,components:[back]}}}
  // --- статус ---
  const setSt=async v=>{v=clean(v).slice(0,60);if(!v)return{type:7,data:lv(S)};
-  const o={...S.o};if(v==E.o)delete o[name];else o[name]=v;await put('fs',o);await put('ft',{...S.ft,[name]:Date.now()});
+  const o={...S.o};if(v==E.o)delete o[name];else o[name]=v;await put('fs',o);await put('ft',{...S.ft,[name]:Date.now()});if(v!=E.f[5])await notify(env,fEmb('🔧',name,E.f,`Статус: **${E.f[5]}** → **${v}**`,sCol(v)));
   return{type:7,data:{content:`✅ **${name}**: ${v}\nНа сайте обновится в течение минуты.`,components:[back]}}};
  if(act=='sr')return setSt(E.o);
  if(act=='ss'){const v=i.data.values&&i.data.values[0];
@@ -288,6 +292,7 @@ async function interactions(req,env){
  if(who!=APPLY_TO)return R({type:4,data:{content:'Нет прав.',flags:64}});
  const cid=i.data.custom_id||'';
  if((i.type==2&&i.data.name=='просмотры')||(i.type==3&&/^vw(:|$)/.test(cid)))return R(await viewsUI(i,env));
+ if(i.type==2&&i.data.name=='бэкап')return await backupUI(i,env);
  if(!(i.type==5&&/^rm(:|$)/.test(cid))&&(i.type==2||i.type==5||(i.type==3&&/^(sf|ss|sb|sr|sa|sg|sd|sy|sv|sm|na|p[a-z])(:|$)/.test(cid))))
   return R(await((i.type==2?i.data.name=='проект':/^p[a-z](:|$)/.test(cid))?projUI(i,env):adminUI(i,env)));
  if(i.type!=3&&i.type!=5)return R({type:1});
@@ -312,8 +317,23 @@ async function interactions(req,env){
  e.fields=[...e.fields.filter(f=>!['Решение','Причина','Уведомление'].includes(f.name)),{name:'Решение',value:(ok?'✅ Одобрена':'❌ Отклонена')+` · <@${who}>`},...(rc?[{name:'Причина',value:rc}]:[]),{name:'Уведомление',value:sent?'✅ Личное сообщение доставлено':'⚠️ ЛС закрыты — игрок увидит решение на сайте'}];
  return R({type:7,data:{embeds:[e],components:[]}})}
 
+// ===== Защита: проверка токена, лимиты запросов =====
+// Токен принимается, только если он выдан НАШЕМУ приложению (иначе токен из чужого приложения подошёл бы для подмены личности)
+const TC=new Map(),RLM=new Map();
+async function tokUser(t){
+ if(!/^[\w.-]{20,64}$/.test(t||''))return null;
+ const c=TC.get(t);if(c&&Date.now()-c.t<(c.u?3e5:6e4))return c.u;
+ let u=null;
+ try{const r=await fetch('https://discord.com/api/v10/oauth2/@me',{headers:{Authorization:'Bearer '+t}});
+  if(r.ok){const j=await r.json();if(j.application&&j.application.id==AID&&j.user)u=j.user}}catch{}
+ TC.set(t,{u,t:Date.now()});if(TC.size>500)TC.delete(TC.keys().next().value);return u}
+function rl(req,key,max,win){
+ const k=key+(req.headers.get('CF-Connecting-IP')||'?'),n=Date.now(),e=RLM.get(k);
+ if(!e||n>e.r){RLM.set(k,{r:n+win,c:1});if(RLM.size>3000)RLM.delete(RLM.keys().next().value);return true}
+ return ++e.c<=max}
+
 // ===== Статистика, отзывы, предложения =====
-const me=async t=>{const r=await fetch('https://discord.com/api/users/@me',{headers:{Authorization:'Bearer '+t}});return r.ok?r.json():null},
+const me=t=>tokUser(t),
 uv=u=>({id:u.id,n:(u.global_name||u.username).slice(0,32),a:u.avatar?`https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=64`:''}),
 ct=s=>String(s||'').replace(/[<>]/g,'').trim();
 let SC=null;
@@ -375,7 +395,7 @@ async function gadd(req,env){
  if(L.filter(x=>x.id==e.u.id).length>=25)return json({error:'Лимит: 25 фото на человека'},429);
  const i=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
  await env.KV.put('gp:'+i,by);
- L.unshift({...uv(e.u),i,c:ct(b.cap).slice(0,100),ts:Date.now()});
+ L.unshift({...uv(e.u),i,c:ct(b.cap).slice(0,100),cat:Object.hasOwn(GCAT,String(b.cat))?b.cat:'other',lk:0,ts:Date.now()});
  for(const d of L.splice(300))try{await env.KV.delete('gp:'+d.i)}catch{}
  await env.KV.put('gl',JSON.stringify(L));
  return json({ok:true,list:L})}
@@ -387,11 +407,12 @@ async function gdel(req,env){
  if(e.id!=u.id&&u.id!=APPLY_TO)return json({error:'Нет прав'},403);
  const N=L.filter(x=>x!==e);await env.KV.put('gl',JSON.stringify(N));
  try{await env.KV.delete('gp:'+e.i)}catch{}
+ try{const gk=await kvj(env,'gk',{});if(gk[e.i]){delete gk[e.i];await env.KV.put('gk',JSON.stringify(gk))}}catch{}
  return json({ok:true,list:N})}
 async function photo(url,env){
  const i=url.searchParams.get('i')||'';if(!/^[a-z0-9]{6,20}$/.test(i))return new Response('bad',{status:400});
  const d=await env.KV.get('gp:'+i,{type:'arrayBuffer'});if(!d)return new Response('not found',{status:404});
- return new Response(d,{headers:{'Content-Type':'image/jpeg','Cache-Control':'public,max-age=31536000,immutable','Access-Control-Allow-Origin':'*'}})}
+ return new Response(d,{headers:{'Content-Type':'image/jpeg','Cache-Control':'public,max-age=86400','X-Content-Type-Options':'nosniff','Access-Control-Allow-Origin':'*'}})}
 
 // ===== Точная статистика на D1 (нужна привязка DB; без неё работает старый счётчик на KV) =====
 const TZH=3,PGL={home:'Главная',reviews:'Отзывы',suggest:'Предложения',gallery:'Галерея'},
@@ -421,7 +442,7 @@ async function pingD(req,env,b){
  if(!cid&&!u)return json({error:'bad'},400);
  const me0=u?{id:u.id,adm:u.id==APPLY_TO}:null;
  if(BOT.test(req.headers.get('User-Agent')||''))return json({...await statsD(env),me:me0});
- const id=cid||'u'+u.id,w=u?uv(u):null,cc=(req.cf&&req.cf.country)||'',page=PGL[b.page]?b.page:'home',P=s=>env.DB.prepare(s),
+ const id=cid||'u'+u.id,w=u?uv(u):null,cc=(req.cf&&req.cf.country)||'',page=Object.hasOwn(PGL,String(b.page))?b.page:'home',P=s=>env.DB.prepare(s),
  row=await P('SELECT lp,lh FROM visitors WHERE cid=?').bind(id).first(),
  count=!!b.hit&&!(row&&row.lp==page&&now-row.lh<3e4),ops=[];
  if(!row)ops.push(P('INSERT INTO visitors(cid,uid,name,avatar,cc,t0,t1,views,sessions,lp,lh) VALUES(?,?,?,?,?,?,?,0,0,?,0)').bind(id,null,null,null,cc,now,now,page));
@@ -430,7 +451,7 @@ async function pingD(req,env,b){
   ops.push(P('UPDATE visitors SET views=views+1,sessions=sessions+?,lp=?,lh=? WHERE cid=?').bind(b.ses?1:0,page,now,id));
   ops.push(P('INSERT INTO hits(ts,cid,uid,page) VALUES(?,?,?,?)').bind(now,id,w?w.id:null,page));
   ops.push(P("INSERT INTO stat(k,v) VALUES('views',1) ON CONFLICT(k) DO UPDATE SET v=v+1"));
-  if(Math.random()<.01)ops.push(P('DELETE FROM hits WHERE ts<?').bind(now-90*864e5))}
+  if(Math.random()<.01){ops.push(P('DELETE FROM hits WHERE ts<?').bind(now-90*864e5));ops.push(P('DELETE FROM visitors WHERE t1<?').bind(now-180*864e5))}}
  if(w)ops.push(P('INSERT INTO users(uid,name,avatar,t0,t1,logins,views) VALUES(?,?,?,?,?,0,?) ON CONFLICT(uid) DO UPDATE SET name=excluded.name,avatar=excluded.avatar,t1=excluded.t1,views=views+excluded.views').bind(w.id,w.n,w.a,now,now,count?1:0));
  await env.DB.batch(ops);
  return json({...await statsD(env),me:me0})}
@@ -483,10 +504,55 @@ async function viewsUI(i,env){
  return out({title:'📊 Статистика сайта',color:0xa3121f,fields,footer:{text:'Часовой пояс: UTC+'+TZH+' · боты не считаются'},timestamp:new Date().toISOString()},home)
  }catch(e){return eph('⚠️ Не удалось собрать статистику: '+e.message)}}
 
+// ===== Уведомления о фермах, резервная копия, альбомы и лайки =====
+const GCAT={farm:'Фермы',build:'Постройки',event:'События',other:'Прочее'};
+async function notify(env,embed){
+ const body={embeds:[embed],allowed_mentions:{parse:[]}};
+ try{
+  if(env.NOTIFY_CHANNEL)await dc(env,`/channels/${env.NOTIFY_CHANNEL}/messages`,'POST',body);
+  else if(env.FARM_WEBHOOK)await fetch(env.FARM_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ }catch{}}
+const sCol=t=>/не работает/i.test(t)?0xe0394a:/^работает$/i.test(t)?0x3fbf7a:0xf0b84a,
+fEmb=(t,name,f,desc,col)=>({title:t+' '+name,description:desc,color:col,fields:[{name:'Координаты',value:'`'+f[1]+' '+f[2]+' '+f[3]+'`',inline:true}],footer:{text:'Инженерный корпус · фермы'},timestamp:new Date().toISOString()});
+async function backupUI(i,env){
+ const eph=m=>new Response(JSON.stringify({type:4,data:{content:m,flags:64}}),{headers:{'Content-Type':'application/json'}});
+ try{
+  const [fs,fa,fd,ft,pj,rv,sg,gl,gk]=await Promise.all(['fs','fa','fd','ft','pj','rv','sg','gl','gk'].map(k=>kvj(env,k,null)));
+  const ok=[];let cur;
+  do{const l=await env.KV.list({prefix:'ok:',cursor:cur,limit:1000});l.keys.forEach(k=>ok.push(k.name.slice(3)));cur=l.list_complete?null:l.cursor}while(cur);
+  let users=null;
+  if(env.DB){try{await dbInit(env);users=(await env.DB.prepare('SELECT uid,name,t0,t1,logins,views FROM users').all()).results}catch{}}
+  const data={version:1,created:new Date().toISOString(),farms:{statuses:fs,added:fa,deleted:fd,updated:ft},projects:pj,reviews:rv,suggestions:sg,gallery:{photos:gl,likes:gk},farmAccessApproved:ok,users},
+  name='ofr-backup-'+new Date().toISOString().slice(0,10)+'.json',n=x=>Array.isArray(x)?x.length:0,
+  fd2=new FormData();
+  fd2.append('payload_json',JSON.stringify({type:4,data:{content:`💾 **Резервная копия** готова.\nПроекты: ${n(pj)} · отзывы: ${n(rv)} · предложения: ${n(sg)} · фото (список): ${n(gl)} · допущено к фермам: ${ok.length}${users?' · вошедших: '+users.length:''}\nСами фото в файл не входят (хранятся отдельно), только их список.`,flags:64,attachments:[{id:0,filename:name}]}}));
+  fd2.append('files[0]',new Blob([JSON.stringify(data,null,1)],{type:'application/json'}),name);
+  return new Response(fd2)
+ }catch(e){console.error(e);return eph('⚠️ Не удалось собрать копию: '+(e.message||e))}}
+async function glikes(req,env){
+ let b;try{b=await req.json()}catch{return json({error:'bad'},400)}
+ const u=b.token?await me(b.token):null;if(!u)return json({error:'auth'},401);
+ const gk=await kvj(env,'gk',{});return json({liked:Object.keys(gk).filter(k=>gk[k].includes(u.id))})}
+async function glike(req,env){
+ let b;try{b=await req.json()}catch{return json({error:'bad'},400)}
+ const u=b.token?await me(b.token):null;if(!u)return json({error:'Войди через Discord'},401);
+ const L=await kvj(env,'gl',[]),e=L.find(x=>x.i==b.i);if(!e)return json({error:'Фото не найдено'},404);
+ const gk=await kvj(env,'gk',{}),a=gk[e.i]||[],has=a.includes(u.id),n=has?a.filter(x=>x!=u.id):[...a,u.id];
+ if(n.length)gk[e.i]=n;else delete gk[e.i];
+ e.lk=n.length;
+ await env.KV.put('gk',JSON.stringify(gk));await env.KV.put('gl',JSON.stringify(L));
+ return json({ok:true,n:e.lk,liked:!has})}
+
 export default{
  async fetch(req,env,ctx){
   const p=new URL(req.url).pathname;
   if(req.method=='OPTIONS')return new Response(null,{headers:CORS});
+  if(req.method=='POST'&&p!='/interactions'){
+   if(req.headers.get('Origin')!==ORIGIN)return json({error:'forbidden'},403);
+   if(!rl(req,p,(p=='/ping'||p=='/glike')?40:15,6e4))return json({error:'Слишком много запросов, подожди минуту'},429)}
+  if(p=='/register'){
+   if(!rl(req,p,3,6e4))return json({error:'rate'},429);
+   if(env.REG_KEY&&new URL(req.url).searchParams.get('k')!==env.REG_KEY)return new Response('forbidden',{status:403})}
   try{
    if(p=='/farms')return await farms(req,env);
    if(p=='/status')return await status(req,env);
@@ -502,6 +568,8 @@ export default{
    if(p=='/geng'&&req.method=='POST')return await geng(req,env);
    if(p=='/gadd'&&req.method=='POST')return await gadd(req,env);
    if(p=='/gdel'&&req.method=='POST')return await gdel(req,env);
+   if(p=='/glike'&&req.method=='POST')return await glike(req,env);
+   if(p=='/glikes'&&req.method=='POST')return await glikes(req,env);
    if(p=='/projects')return json((await pjGet(env)).map(x=>({n:x.n,o:x.o||'',p:x.p,s:x.s,d:x.d||'',t:x.t||0})));
    if(p=='/register'){
     const last=+(await env.KV.get('cmdreg')||0);
@@ -516,6 +584,6 @@ export default{
     if(!d)d=await buildRoster(env);
     else if(Date.now()-d.t>TTL)ctx.waitUntil(buildRoster(env).catch(()=>{}));
     return json(d)}
-  }catch(e){return json({error:String(e.message||e)},500)}
+  }catch(e){console.error(e);return json({error:'Ошибка сервера'},500)}
   return new Response('OFR worker',{headers:{'Content-Type':'text/plain'}})},
  async scheduled(e,env,ctx){ctx.waitUntil(buildRoster(env))}};

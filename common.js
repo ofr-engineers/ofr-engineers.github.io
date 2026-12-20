@@ -11,7 +11,7 @@ toast=m=>{let t=$('ts');if(!t){t=document.createElement('div');t.id='ts';documen
 er=x=>toast(typeof x=='string'?x:'Ошибка'),
 J=(u,b)=>fetch(API+u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:tk(),...b})}).then(r=>r.json().then(d=>r.ok?d:Promise.reject(d.error||'Ошибка'))),
 G=u=>fetch(API+u).then(r=>r.json()),
-au=()=>{try{sessionStorage.ret=location.pathname+location.search}catch(e){}location='https://discord.com/oauth2/authorize?client_id='+CID+'&redirect_uri='+encodeURIComponent(location.origin+'/')+'&response_type=code&scope=identify%20guilds.members.read'},
+au=()=>{try{sessionStorage.ret=location.pathname+location.search}catch(e){}location='https://discord.com/oauth2/authorize?client_id='+CID+'&redirect_uri='+encodeURIComponent(location.origin+'/')+'&response_type=code&scope=identify%20guilds.members.read&state='+(()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);const s=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');try{sessionStorage.st0=s}catch(e){}return s})()},
 mine=e=>ME&&(ME.id==e.id||ME.adm),
 hooks=[];
 let ME=null,hit=1,ses=1;try{ses=sessionStorage.ses?0:1}catch(e){}
@@ -55,23 +55,38 @@ if(PGN=='reviews'||PGN=='suggest'){
   if(b.classList.contains('rdl')){if(!confirm('Удалить?'))return;try{const d=await J('/del',{k,i:b.dataset.i});L=d.list;draw()}catch(x){er(x)}}})}
 // ---------- галерея ----------
 if(PGN=='gallery'){
- const box=$('glb');let GL=[],ENG=null;
- const draw=()=>{const f=!tk()?login('добавлять фото (нужна роль «Инженер»)'):(!ME||ENG===null)?'':ENG?`<div class="gt c rf up"><p class=s>Добавь фото в галерею клана</p><div class=gup><input id=gfl type=file accept="image/*"><input id=gcp type=text maxlength=100 placeholder="Подпись (необязательно)"><button class=b data-gup>Добавить фото</button></div></div>`:`<div class="gt c rf up"><p class=s>Добавлять фото могут только участники с ролью «Инженер».</p></div>`;
-  box.innerHTML=f+(GL.length?`<div class=gg>${GL.map((p,i)=>`<figure class="gp up" ${up(i)} data-c="${esc(p.c||'')}"><img loading=lazy src="${API}/photo?i=${esc(p.i)}" alt="${esc(p.c||'Фото')}"><figcaption>${p.c?`<span>${esc(p.c)}</span>`:''}<small><img class=sa src="${esc(p.a||SH)}" alt="">${esc(p.n)} · ${ago(p.ts)}</small></figcaption>${mine(p)?`<button class="b o gdl" data-i="${esc(p.i)}">Удалить</button>`:''}</figure>`).join('')}</div>`:'<p class=s>Пока нет фото.</p>')},
- geng=()=>{if(tk()&&ME&&ENG===null)J('/geng',{}).then(d=>{ENG=!!d.eng;draw()}).catch(()=>{})},
+ const box=$('glb'),CAT={farm:'Фермы',build:'Постройки',event:'События',other:'Прочее'};
+ box.innerHTML='<div id=glf></div><div id=gla></div>';
+ let GL=[],ENG=null,LK=new Set(),cat='all',sort='new',au0='';
+ {const m=/^#u=(\d+)$/.exec(location.hash);if(m)au0=m[1]}
+ const form=()=>{$('glf').innerHTML=!tk()?login('добавлять фото (нужна роль «Инженер»)'):(!ME||ENG===null)?'':ENG?`<div class="gt c rf up"><p class=s>Добавь фото в галерею клана</p><div class=gup><input id=gfl type=file accept="image/*"><input id=gcp type=text maxlength=100 placeholder="Подпись (необязательно)"><select id=gct aria-label="Альбом">${Object.entries(CAT).map(([k,v])=>`<option value=${k}>${v}</option>`).join('')}</select><button class=b data-gup>Добавить фото</button></div></div>`:`<div class="gt c rf up"><p class=s>Добавлять фото могут только участники с ролью «Инженер».</p></div>`},
+ grid=()=>{let L=GL.filter(p=>(cat=='all'||(p.cat||'other')==cat)&&(!au0||p.id==au0));
+  if(sort=='top')L=[...L].sort((a,b)=>(b.lk||0)-(a.lk||0)||b.ts-a.ts);
+  const cnt=k=>GL.filter(p=>(!au0||p.id==au0)&&(k=='all'||(p.cat||'other')==k)).length,who=au0&&GL.find(p=>p.id==au0);
+  $('gla').innerHTML=`<div class=gtb><div class=ch>${['all',...Object.keys(CAT)].map(k=>`<button data-cat=${k} class="${cat==k?'on':''}">${k=='all'?'Все':CAT[k]} ${cnt(k)}</button>`).join('')}</div><div class=ch><button data-sort=new class="${sort=='new'?'on':''}">Новые</button><button data-sort=top class="${sort=='top'?'on':''}">Популярные</button></div></div>`+
+  (au0?`<div class=ch style="margin:0 0 14px"><button data-clr class=on>Автор: ${who?esc(who.n):'—'} ✕</button></div>`:'')+
+  (L.length?`<div class=gg>${L.map((p,i)=>`<figure class="gp up" ${up(i)} data-c="${esc(p.c||'')}"><img loading=lazy src="${API}/photo?i=${esc(p.i)}" alt="${esc(p.c||'Фото')}"><span class=gtag>${esc(CAT[p.cat]||'Прочее')}</span><figcaption>${p.c?`<span>${esc(p.c)}</span>`:''}<small><img class=sa src="${esc(p.a||SH)}" alt="">${esc(p.n)} · ${ago(p.ts)}</small><button class="gl${LK.has(p.i)?' on':''}" data-like="${esc(p.i)}" title="Нравится">♥ <b>${p.lk||0}</b></button></figcaption>${mine(p)?`<button class="b o gdl" data-i="${esc(p.i)}">Удалить</button>`:''}</figure>`).join('')}</div>`:'<p class=s>Здесь пока нет фото.</p>')},
+ geng=()=>{if(tk()&&ME&&ENG===null)J('/geng',{}).then(d=>{ENG=!!d.eng;form()}).catch(()=>{})},
+ likes=()=>{if(tk()&&ME)J('/glikes',{}).then(d=>{LK=new Set(d.liked);grid()}).catch(()=>{})},
  shrink=(f,qf)=>new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej('Не удалось обработать фото'),'image/jpeg',qf)};im.onerror=()=>rej('Это не картинка');im.src=u}),
  b64=bl=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.readAsDataURL(bl)}),
  lb=f=>{const d=document.createElement('div');d.id='lb';d.innerHTML=`<div><img src="${esc(f.querySelector('img').src)}" alt=""><p>${esc(f.dataset.c||'')}</p></div>`;d.onclick=()=>d.remove();document.body.appendChild(d)};
- G('/gallery').then(l=>{GL=l;draw()}).catch(()=>{box.innerHTML='<p class=s>Не удалось загрузить галерею.</p>'});
- hooks.push(()=>{draw();geng()});
+ form();grid();
+ G('/gallery').then(l=>{GL=l;form();grid()}).catch(()=>{$('gla').innerHTML='<p class=s>Не удалось загрузить галерею.</p>'});
+ hooks.push(()=>{form();geng();likes()});
  addEventListener('keydown',e=>{if(e.key=='Escape'){const l=$('lb');if(l)l.remove()}});
  box.addEventListener('click',async e=>{const b=e.target.closest('button,.gp>img');if(!b)return;
   if(b.tagName=='IMG')return lb(b.closest('.gp'));
   if(b.dataset.login!=null)return au();
+  if(b.dataset.cat){cat=b.dataset.cat;return grid()}
+  if(b.dataset.sort){sort=b.dataset.sort;return grid()}
+  if(b.dataset.clr!=null){au0='';try{history.replaceState(0,'',location.pathname)}catch(x){}return grid()}
+  if(b.dataset.like){if(!tk()||!ME)return toast('Войди через Discord, чтобы ставить лайки');b.disabled=true;
+   try{const id=b.dataset.like,d=await J('/glike',{i:id}),p=GL.find(x=>x.i==id);if(p)p.lk=d.n;if(d.liked)LK.add(id);else LK.delete(id);b.classList.toggle('on',d.liked);b.querySelector('b').textContent=d.n}catch(x){er(x)}b.disabled=false;return}
   if(b.dataset.gup!=null){const f=$('gfl').files[0];if(!f)return toast('Выбери фото');b.disabled=1;b.textContent='Загружаю…';
    try{let bl=await shrink(f,.82);if(bl.size>85e4)bl=await shrink(f,.6);if(bl.size>85e4)throw'Фото слишком большое';
-    const d=await J('/gadd',{img:await b64(bl),cap:$('gcp').value});GL=d.list;toast('Фото добавлено');draw()}catch(x){er(x);b.disabled=0;b.textContent='Добавить фото'}return}
-  if(b.classList.contains('gdl')){if(!confirm('Удалить фото?'))return;try{const d=await J('/gdel',{i:b.dataset.i});GL=d.list;draw()}catch(x){er(x)}}})}
+    const d=await J('/gadd',{img:await b64(bl),cap:$('gcp').value,cat:$('gct').value});GL=d.list;toast('Фото добавлено');form();grid()}catch(x){er(x);b.disabled=0;b.textContent='Добавить фото'}return}
+  if(b.classList.contains('gdl')){if(!confirm('Удалить фото?'))return;try{const d=await J('/gdel',{i:b.dataset.i});GL=d.list;grid()}catch(x){er(x)}}})}
 // ---------- реклама ОФР ----------
 {const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,a=document.createElement('div');
 a.id='ad';a.hidden=true;
