@@ -23,10 +23,10 @@ if(PGN){
  const c=$('fx'),x=c.getContext('2d');
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let w,h,P=[];const rs=()=>{w=c.width=innerWidth;h=c.height=innerHeight};rs();addEventListener('resize',rs);
   for(let i=0;i<45;i++)P.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.4+.3,v:Math.random()*.25+.05,a:Math.random()*.4+.1,d:Math.random()<.25});
-  (function f(){x.clearRect(0,0,w,h);P.forEach(p=>{p.y-=p.v;if(p.y<-5){p.y=h+5;p.x=Math.random()*w}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=p.d?`rgba(209,48,61,${p.a})`:`rgba(200,200,210,${p.a*.6})`;x.fill()});requestAnimationFrame(f)})()}
+  (function f(){x.clearRect(0,0,w,h);P.forEach(p=>{p.y-=p.v;if(p.y<-5){p.y=h+5;p.x=Math.random()*w}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=p.d?`rgba(186,186,186,${p.a})`:`rgba(200,200,210,${p.a*.6})`;x.fill()});requestAnimationFrame(f)})()}
  // кольцо от клика
  const ck=$('ck'),cx=ck.getContext('2d');let rg=[];const rk=()=>{ck.width=innerWidth;ck.height=innerHeight};rk();addEventListener('resize',rk);
- const an=()=>{cx.clearRect(0,0,ck.width,ck.height);rg=rg.filter(o=>(o.r+=1.8)<45);rg.forEach(o=>{cx.globalAlpha=1-o.r/45;cx.beginPath();cx.arc(o.x,o.y,o.r,0,7);cx.lineWidth=2;cx.strokeStyle='rgba(255,0,0,.9)';cx.stroke()});if(rg.length)requestAnimationFrame(an)};
+ const an=()=>{cx.clearRect(0,0,ck.width,ck.height);rg=rg.filter(o=>(o.r+=1.8)<45);rg.forEach(o=>{cx.globalAlpha=1-o.r/45;cx.beginPath();cx.arc(o.x,o.y,o.r,0,7);cx.lineWidth=2;cx.strokeStyle='rgba(184,184,184,.9)';cx.stroke()});if(rg.length)requestAnimationFrame(an)};
  addEventListener('click',e=>{rg.push({x:e.clientX,y:e.clientY,r:2});if(rg.length==1)requestAnimationFrame(an)});
 }
 // ---------- статистика ----------
@@ -87,19 +87,6 @@ if(PGN=='gallery'){
    try{let bl=await shrink(f,.82);if(bl.size>85e4)bl=await shrink(f,.6);if(bl.size>85e4)throw'Фото слишком большое';
     const d=await J('/gadd',{img:await b64(bl),cap:$('gcp').value,cat:$('gct').value});GL=d.list;toast('Фото добавлено');form();grid()}catch(x){er(x);b.disabled=0;b.textContent='Добавить фото'}return}
   if(b.classList.contains('gdl')){if(!confirm('Удалить фото?'))return;try{const d=await J('/gdel',{i:b.dataset.i});GL=d.list;grid()}catch(x){er(x)}}})}
-// ---------- реклама ОФР ----------
-{const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,a=document.createElement('div');
-a.id='ad';a.hidden=true;
-a.innerHTML=`<div class=adc><svg viewBox="0 0 64 64" aria-hidden=true><use href=#knEm /></svg><span class=adt><b>Orden Flaming Rose</b><small>Орден Пылающей Розы · вступай в клан</small></span><a class=b href="${SITE}" target=_blank rel="noopener noreferrer">Сайт ОФР</a><a class="b o" href="${DC}" target=_blank rel="noopener noreferrer">Discord</a><button class=adx type=button aria-label="Скрыть рекламу">✕</button></div>`;
-document.body.appendChild(a);
-let t=0,gone=0;try{gone=sessionStorage.adx=='1'}catch(e){}
-const end=()=>{clearTimeout(t);a.hidden=true;a.classList.remove('go','still');if(!gone)t=setTimeout(fly,rnd(70e3,130e3))},
-fly=()=>{clearTimeout(t);if(gone)return;const md=$('md');if(document.hidden||(md&&!md.hidden)||$('lb')){t=setTimeout(fly,15e3);return}
- a.hidden=false;a.classList.remove('go','still');void a.offsetWidth;if(rm){a.classList.add('still');t=setTimeout(end,9e3)}else a.classList.add('go')};
-a.addEventListener('animationend',e=>{if(e.animationName=='adfly')end()});
-a.querySelector('.adx').onclick=()=>{gone=1;try{sessionStorage.adx='1'}catch(e){}end()};
-addEventListener('ofr-ad',fly);
-t=setTimeout(fly,rnd(20e3,35e3))}
 // ---------- запуск ----------
 ping();setInterval(ping,12e4);document.addEventListener('visibilitychange',ping);
 {let n=0;const w=setInterval(()=>{if(ME||++n>8)return clearInterval(w);if(tk())ping()},1500)}
